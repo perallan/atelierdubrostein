@@ -1,6 +1,6 @@
 # Product feedback
 
-Three static drafts: `/products/`, `/jersey-01/`, `/bib-01/`.
+Three static soft-launch pages, published on 6 December 2026: `/products/`, `/jersey-01/`, `/bib-01/`.
 
 ## Local preview
 
@@ -23,13 +23,13 @@ Edit `scripts/build-products.py`, then regenerate. HTML, JSON-LD questions/answe
 
 Current photos are real factory photographs of the samples, not finished production or Torrox action photos. Source originals: `Downloads/ADB-JERSEY` and `Downloads/ADB-BIB`. Responsive JPEG exports are in `products/assets`. Care labels and hangtags remain **unproduced design drafts**; there are no confirmed fibre percentages, care symbols or garment size mappings in the product structured data. The exact pad model remains pending confirmation. Founder impressions are explicitly attributed and are not review ratings.
 
-Drafts use `noindex, follow` and are absent from the homepage, sitemap and `llms.txt`. At soft launch, review the confirmed content and change robots in the generator; add the three URLs to the sitemap and appropriate discovery files. Keep the canonical URLs stable. `noindex` is not access control.
+The soft-launch pages retain `noindex, follow` and are absent from the homepage, sitemap and `llms.txt`. Only after an explicit indexing decision, review the confirmed content, change robots in the generator and add the three URLs to the sitemap and appropriate discovery files. Keep the canonical URLs stable. `noindex` is not access control.
 
 `Product`, `Brand`, `WebPage`, visible `BreadcrumbList` and matching `FAQPage` / `Question` / `Answer` describe the content. The collection entry is a `CollectionPage` with an `ItemList`. Basic Product markup currently has no offer or rated review; it is not eligible for Google's enhanced product snippets yet. No price, availability, GTIN, ratings or certifications have been invented. FAQPage is still Schema.org vocabulary; Google's FAQ rich-result treatment was retired in 2026. Do not substitute QAPage for site-authored FAQs.
 
 ## Production Cloudflare setup
 
-Per Allan configured the Worker, D1 binding `DB`, origin variable and exact route through the dashboard on 6 December 2026. A production GET returned the expected 405. His D1 query screenshot confirmed two saved Jersey 01 submissions, including a full response with size L, likely interest and the test comment. This confirms production form storage; GA delivery still needs separate verification. The Wrangler example is a template, not a record of the dashboard's current deployed configuration.
+Per Allan configured the Worker, D1 binding `DB`, origin variable and exact route through the dashboard on 6 December 2026. A production GET returned the expected 405. His D1 query screenshot confirmed two saved Jersey 01 submissions, including a full response with size L, likely interest and the test comment. The two initial test replies were subsequently deleted in D1 Console. This confirms production form storage; GA Realtime page views have also been observed, while custom-event delivery still needs separate verification. The Wrangler example is a template, not a record of the dashboard's current deployed configuration.
 
 The site is currently static. `/api/feedback` needs a separate Worker route in front of the existing host; adding a `feedback` directory alone will not activate it.
 
@@ -65,6 +65,37 @@ Use source links such as `/products/?source=facebook`, `instagram`, `linkedin`, 
 Create event-scoped custom dimensions for `product_id`, `entry_source`, `reaction`, `usual_size`, `fit_preference`, `purchase_intent`, `hesitation`, `detail_id`, `image_id` and `price_status`. Shared product events include `collection: 01`. Feedback uses `price_status: not_announced`. The comment and request UUID never enter GA. Check existing GA4 Enhanced Measurement settings before production to avoid unwanted automatic form tracking.
 
 Use `product_feedback_submit` as a response completion, not as a purchase. A likely intent while price is unknown is an initial signal only. Counts are responses, not guaranteed unique people: the anonymous form intentionally has no visitor identifier. D1 is the source of truth when analytics is blocked.
+
+## Follow responses in D1 Console
+
+Latest 20 responses:
+
+```sql
+SELECT created_date, product_id, reaction, usual_size,
+       fit_preference, purchase_intent, hesitation, comment
+FROM feedback
+ORDER BY rowid DESC
+LIMIT 20;
+```
+
+Response count per garment:
+
+```sql
+SELECT product_id, COUNT(*) AS antall_svar
+FROM feedback
+GROUP BY product_id;
+```
+
+Purchase-interest distribution per garment:
+
+```sql
+SELECT product_id, purchase_intent, COUNT(*) AS antall
+FROM feedback
+GROUP BY product_id, purchase_intent
+ORDER BY product_id, antall DESC;
+```
+
+These are read-only queries. Initial test replies were removed; do not reuse cleanup SQL against real responses without identifying the exact test rows first.
 
 ## Checks
 
