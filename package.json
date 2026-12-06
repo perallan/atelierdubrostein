@@ -1,0 +1,12 @@
+{
+  "name": "atelier-du-brostein",
+  "private": true,
+  "scripts": {
+    "og:templates": "python3 scripts/build-og.py",
+    "og:render": "npm run og:templates && node scripts/render-og.mjs",
+    "check": "python3 scripts/check-products.py"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "home",
+    "route": "/",
+    "title": "Atelier du Brostein",
+    "css": "home",
+    "eyebrow": "Atelier du Brostein / Oslo, Norge",
+    "lines": [
+      "Fint tøy.",
+      "Stygt vær."
+    ],
+    "description": [
+      "Sykkeltøy for landevei, brostein",
+      "og dårlig dømmekraft."
+    ],
+    "photos": [
+      "roads/assets/arenberg-perspective-1600.webp"
+    ],
+    "photo_class": "road",
+    "label": "Fint tøy. Stygt vær.",
+    "alt": "Atelier du Brostein. Fint tøy. Stygt vær. Sykkeltøy for landevei, brostein og dårlig dømmekraft, med et fotografi av Arenberg."
+  },
+  {
+    "id": "roads",
+    "route": "/roads/",
+    "title": "Roads / 001 — Four Days on the Stones",
+    "css": "roads",
+    "eyebrow": "Roads / 001 — Field notes",
+    "lines": [
+      "Four days",
+      "on the stones."
+    ],
+    "description": [
+      "Flanders. Oudenaarde. Arenberg.",
+      "Ridden. Not staged."
+    ],
+    "photos": [
+      "roads/assets/flanders-road-1600.webp"
+    ],
+    "photo_class": "road",
+    "label": "Belgium & France / November 2026",
+    "alt": "Roads / 001. Four Days on the Stones, med ADBs eget fotografi av en brosteinsvei i Flandern."
+  },
+  {
+    "id": "products",
+    "route": "/products/",
+    "title": "Collection 01 — Jersey 01 & Bib 01",
+    "css": "collection",
+    "eyebrow": "Atelier du Brostein / Collection 01",
+    "lines": [
+      "Collection",
+      "01."
+    ],
+    "description": [
+      "Sykkeltøy for landevei, brostein",
+      "og dårlig dømmekraft."
+    ],
+    "photos": [
+      "products/assets/jersey-front-1440.jpg",
+      "products/assets/bib-front-1440.jpg"
+    ],
+    "photo_class": "pair",
+    "label": "Jersey 01 + Bib 01 / Første prøver",
+    "alt": "Collection 01 fra Atelier du Brostein. Jersey 01 og Bib 01 på produsentens fotografier av de første prøveplaggene."
+  },
+  {
+    "id": "jersey-01",
+    "route": "/jersey-01/",
+    "title": "Jersey 01 — Collection 01",
+    "css": "product",
+    "eyebrow": "Collection 01 / Sykkeltrøye",
+    "lines": [
+      "Jersey",
+      "01."
+    ],
+    "description": [
+      "Lange dager. Korte ermer.",
+      "Fint tøy. Stygt vær."
+    ],
+    "photos": [
+      "products/assets/jersey-front-1440.jpg"
+    ],
+    "photo_class": "",
+    "label": "Brostein Charcoal / Prøveplagg",
+    "alt": "Jersey 01 fra Atelier du Brostein. Lange dager. Korte ermer. Produsentens fotografi av den mørke kortermede trøyen."
+  },
+  {
+    "id": "bib-01",
+    "route": "/bib-01/",
+    "title": "Bib 01 — Collection 01",
+    "css": "product",
+    "eyebrow": "Collection 01 / Sykkelbukse med seler",
+    "lines": [
+      "Bib",
+      "01."
+    ],
+    "description": [
+      "Flere timer. Færre unnskyldninger.",
+      "Fint tøy. Stygt vær."
+    ],
+    "photos": [
+      "products/assets/bib-front-1440.jpg"
+    ],
+    "photo_class": "",
+    "label": "Brostein Charcoal / Prøveplagg",
+    "alt": "Bib 01 fra Atelier du Brostein. Flere timer. Færre unnskyldninger. Produsentens fotografi av den mørke sykkelbuksen med seler."
+  }
+]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Atelier du Brostein — Collection 01 hangtag, forside og bakside</title>
+  <desc id="desc">To sorte hangtags med gjennomgående hull og hvit typografi. Transparent bakgrunn. Foreløpig designutkast, ikke produsert.</desc>
+  <defs>
+    <path id="tag" fill-rule="evenodd" d="M8 0H344Q352 0 352 8V552Q352 560 344 560H8Q0 560 0 552V8Q0 0 8 0ZM191 42A15 15 0 1 0 161 42A15 15 0 1 0 191 42Z"/>
+  </defs>
+  <g transform="translate(24 30)"><use href="#tag" fill="#141413"/><path d="M8 1H344Q351 1 351 8V552Q351 559 344 559H8Q1 559 1 552V8Q1 1 8 1Z" fill="none" stroke="#373731" stroke-width="1"/></g>
+  <g transform="translate(424 30)"><use href="#tag" fill="#141413"/><path d="M8 1H344Q351 1 351 8V552Q351 559 344 559H8Q1 559 1 552V8Q1 1 8 1Z" fill="none" stroke="#373731" stroke-width="1"/></g>
+  <g fill="#eeede7" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="200" y="287" font-size="21" letter-spacing="-.6">ATELIER DU BROSTEIN</text>
+    <text x="200" y="386" font-size="13" letter-spacing="3.5">COLLECTION 01</text>
+    <text x="200" y="541" font-size="15" font-style="italic" letter-spacing=".5">Fint tøy. Stygt vær.</text>
+    <text x="711" y="62" font-size="10" letter-spacing="2.8">SIZE</text>
+    <circle cx="711" cy="108" r="32" fill="#eeede7"/>
+    <text x="711" y="123" font-size="44" fill="#141413">L</text>
+    <text x="600" y="272" font-size="29" letter-spacing=".4">ATELIER DU</text>
+    <text x="600" y="315" font-size="29" letter-spacing="2">BROSTEIN</text>
+    <text x="600" y="386" font-size="12" letter-spacing="2.5">JERSEY / BIB SHORTS</text>
+    <text x="600" y="541" font-size="14" letter-spacing="1.2">atelierdubrostein.no</text>
+  </g>
+</svg>

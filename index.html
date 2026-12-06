@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Atelier du Brostein — Fint tøy. Stygt vær.</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/interactions.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+  <link rel="stylesheet" href="/leave.css">
+  <script src="/leave.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="description" content="Atelier du Brostein er et norsk sykkelprosjekt for funksjonelle klær, tydelig identitet og lange dager i stygt vær." />
@@ -23,17 +28,17 @@
   <meta property="og:title" content="Atelier du Brostein — Fint tøy. Stygt vær." />
   <meta property="og:description" content="Norsk sykkelprosjekt for funksjonelle klær, brostein, regn og lange dager på sykkelen." />
   <meta property="og:url" content="https://atelierdubrostein.no/" />
-  <meta property="og:image" content="https://atelierdubrostein.no/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="Atelier du Brostein — Fint tøy. Stygt vær." />
+  <meta property="og:image" content="https://atelierdubrostein.no/og/images/home-afd0f8d28f4e.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Atelier du Brostein. Fint tøy. Stygt vær. Sykkeltøy for landevei, brostein og dårlig dømmekraft, med et fotografi av Arenberg.">
   <meta property="og:locale" content="nb_NO" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Atelier du Brostein — Fint tøy. Stygt vær." />
   <meta name="twitter:description" content="Norsk sykkelprosjekt for funksjonelle klær, brostein, regn og lange dager på sykkelen." />
-  <meta name="twitter:image" content="https://atelierdubrostein.no/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Atelier du Brostein — Fint tøy. Stygt vær." />
+  <meta name="twitter:image" content="https://atelierdubrostein.no/og/images/home-afd0f8d28f4e.png">
+  <meta name="twitter:image:alt" content="Atelier du Brostein. Fint tøy. Stygt vær. Sykkeltøy for landevei, brostein og dårlig dømmekraft, med et fotografi av Arenberg.">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -106,20 +111,10 @@
     <aside class="roads-invite" aria-label="Field notes">
       <div><span class="roads-kicker">FIELD NOTES / 001</span><h2>RIDDEN.<br><i>NOT STAGED.</i></h2>
         <p>Four days on the stones. Flanders, Oudenaarde, Arenberg and the Muur.</p></div>
-      <a class="roads-link" href="/roads/">EXPLORE THE ROADS <span aria-hidden="true">↗</span></a>
+      <a class="roads-link adb-link" href="/roads/"><span class="adb-link__label">EXPLORE THE ROADS</span><svg class="adb-arrow adb-arrow--diagonal" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><use href="/icons.svg#arrow"></use></svg></a>
     </aside>
   </main>
   <footer><span>© 2026 Atelier du Brostein</span><a href="/cdn-cgi/l/email-protection#b2d3c6d7dedbd7c0f2d3c6d7dedbd7c0d6c7d0c0ddc1c6d7dbdc9cdcdd"><span class="__cf_email__" data-cfemail="b4d5c0d1d8ddd1c6f4d5c0d1d8ddd1c6d0c1d6c6dbc7c0d1ddda9adadb">[email protected]</span></a><a href="https://www.instagram.com/atelierdubrostein/">@atelierdubrostein</a></footer>
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-  <script>
-    (() => {
-      const masthead = document.querySelector('.site-header');
-      let scheduled = false;
-      const update = () => { masthead.classList.toggle('is-compact', scrollY > 64); scheduled = false; };
-      addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }, { passive: true });
-      addEventListener('pageshow', update);
-      update();
-    })();
-  </script>
 </body>
 </html>

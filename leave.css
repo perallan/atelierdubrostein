@@ -1,0 +1,66 @@
+/* A final atelier stamp. Shared by every HTML page; no images or font loads. */
+.adb-leave {
+  --leave-duration:180ms;
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  pointer-events:none;
+  visibility:hidden;
+  color:#eeede7;
+  contain:layout paint;
+}
+.adb-leave::before,.adb-leave::after {
+  content:'';
+  position:absolute;
+  inset:0 50% 0 0;
+  z-index:-1;
+  background:#101010;
+  transform:translateX(-101%);
+}
+.adb-leave::after { inset:0 0 0 50%; transform:translateX(101%); background:#131311; }
+.adb-leave__stamp { text-align:center; opacity:0; transform:translateY(7px); }
+.adb-leave__wordmark {
+  font:800 clamp(25px,5vw,44px)/.94 Arial,Helvetica,sans-serif;
+  letter-spacing:-.045em;
+  text-align:left;
+  display:inline-block;
+}
+.adb-leave__wordmark .brand-period { color:#96958b; }
+.adb-leave__rule { display:block; width:38px; height:1px; margin:25px auto 17px; background:#eeede7; transform:scaleX(0); }
+.adb-leave__motto { margin:0; font:400 11px/1.4 Arial,Helvetica,sans-serif; letter-spacing:.13em; }
+.adb-leave.is-active { visibility:visible; }
+.adb-leave.is-active::before,.adb-leave.is-active::after { animation:adb-close var(--leave-duration) cubic-bezier(.2,.75,.2,1) both; }
+.adb-leave.is-active .adb-leave__stamp { animation:adb-stamp 140ms 60ms ease-out both; }
+.adb-leave.is-active .adb-leave__rule { animation:adb-rule 180ms 130ms ease-out both; }
+.adb-leave.is-releasing { opacity:0; transition:opacity 180ms ease; }
+.adb-leave-preview {
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2147483001;
+  display:flex;
+  gap:15px;
+  align-items:center;
+  padding:10px 14px;
+  max-width:calc(100vw - 30px);
+  background:#eeede7;
+  color:#101010;
+  border:1px solid #77786d;
+  font:12px/1.4 Arial,Helvetica,sans-serif;
+}
+.adb-leave-preview button { font:inherit; color:inherit; background:transparent; border:0; padding:5px; text-decoration:underline; cursor:pointer; white-space:nowrap; }
+.adb-leave-preview button:hover { text-decoration-thickness:2px; }
+.adb-leave-preview button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+@keyframes adb-close { to { transform:translateX(0); } }
+@keyframes adb-stamp { to { opacity:1; transform:translateY(0); } }
+@keyframes adb-rule { to { transform:scaleX(1); } }
+@media(prefers-reduced-motion:reduce) {
+  .adb-leave.is-active::before,.adb-leave.is-active::after { animation:none; transform:none; }
+  .adb-leave.is-active .adb-leave__stamp { animation:none; transform:none; opacity:1; }
+  .adb-leave.is-active .adb-leave__rule { animation:none; transform:none; }
+  .adb-leave.is-releasing { transition:none; }
+}

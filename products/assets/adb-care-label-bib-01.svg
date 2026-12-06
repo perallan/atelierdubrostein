@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" width="480" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Atelier du Brostein — vaskelapp, Bib 01</title>
+  <desc id="desc">Transparent designskisse med sort typografi og tegnede vaskesymboler. Materialer, størrelse og vaskeanvisninger bekreftes av produsenten før produksjon.</desc>
+  <rect x="12" y="12" width="456" height="696" rx="10" fill="none" stroke="#a5a49a" stroke-width="1"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#101010" text-anchor="middle">
+    <text x="240" y="79" font-size="25" letter-spacing=".4">ATELIER DU</text>
+    <text x="240" y="112" font-size="25" letter-spacing="2">BROSTEIN</text>
+    <path d="M48 151H432M48 247H432M48 550H432" fill="none" stroke="#a5a49a" stroke-width="1"/>
+    <text x="240" y="201" font-size="26" font-weight="700" letter-spacing="2">BIB 01</text>
+    <text x="240" y="226" font-size="10" letter-spacing="1.4" fill="#62635a">STØRRELSESMERKING FASTSETTES</text>
+    <text x="240" y="298" font-size="16" font-weight="700" letter-spacing="1.1">FIBERSAMMENSETNING</text>
+    <text x="240" y="323" font-size="13" fill="#62635a">Bekreftes av produsenten</text>
+    <text x="240" y="485" font-size="10" letter-spacing="1.2" fill="#62635a">FORELØPIGE VASKESYMBOLER</text>
+    <text x="240" y="507" font-size="12" fill="#62635a">Ikke en endelig vaskeanvisning</text>
+    <text x="240" y="601" font-size="20">Made in China</text>
+    <text x="240" y="654" font-size="16" letter-spacing=".7">atelierdubrostein.no</text>
+  </g>
+  <!-- Symbol studies only. No washing temperature is asserted before confirmation. -->
+  <g fill="none" stroke="#101010" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+    <g transform="translate(55 382)">
+      <path d="M0 3L8 54H53L61 3M4 14Q12 7 20 14T36 14T53 14"/>
+      <path d="M24 34H37" stroke="#77786d"/>
+    </g>
+    <g transform="translate(155 382)">
+      <path d="M0 54L30 1L60 54ZM-2 0L62 58M-2 58L62 0"/>
+    </g>
+    <g transform="translate(263 382)">
+      <rect x="2" y="2" width="52" height="52"/>
+      <circle cx="28" cy="28" r="20"/>
+      <path d="M-2 -2L58 58M-2 58L58 -2"/>
+    </g>
+    <g transform="translate(364 382)">
+      <path d="M0 44L10 20H42Q52 20 56 44ZM10 20V8H36M-2 0L60 58M-2 58L60 0"/>
+    </g>
+  </g>
+</svg>

@@ -867,9 +867,9 @@ body.page-roads .scroll-link {
   white-space: nowrap;
 }
 
-body.page-roads .scroll-link span {
-  padding-left: 12px;
-  font-size: 22px;
+body.page-roads .scroll-link .adb-arrow {
+  width: 22px;
+  height: 22px;
 }
 
 body.page-roads footer a:hover {

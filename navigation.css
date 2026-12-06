@@ -1,0 +1,61 @@
+/* One header rhythm and scroll behavior for all ADB pages. */
+:root { --header-expanded-height:116px; --header-compact-height:62px; }
+html { scroll-behavior:smooth; }
+body.page-home,body.page-roads,body.page-products { padding-top:var(--header-expanded-height); }
+body.page-home .site-header,body.page-roads .masthead,body.page-products .masthead {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:30;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:var(--header-expanded-height);
+  padding:28px 4vw;
+  background:rgb(16 16 16 / .94);
+  border-bottom:1px solid #34332e;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  transition:min-height 340ms cubic-bezier(.2,.75,.2,1),padding 340ms cubic-bezier(.2,.75,.2,1);
+}
+body.page-products .masthead .brand {
+  font-size:23px;
+  line-height:.84;
+  letter-spacing:-1.2px;
+  transition:font-size 340ms cubic-bezier(.2,.75,.2,1);
+}
+body.page-home .site-header.is-compact,body.page-roads .masthead.is-compact,body.page-products .masthead.is-compact {
+  min-height:var(--header-compact-height);
+  padding-block:10px;
+}
+body.page-products .masthead.is-compact .brand { font-size:16px; }
+body.page-products .skip:focus { position:fixed; z-index:40; }
+@media(max-width:760px) {
+  :root { --header-expanded-height:118px; --header-compact-height:79px; }
+  body.page-home .site-header,body.page-roads .masthead,body.page-products .masthead {
+    display:block;
+    padding:18px 6vw 13px;
+  }
+  body.page-home .site-header .brand,body.page-roads .masthead .wordmark,body.page-products .masthead .brand {
+    display:inline-block;
+    font-size:23px;
+  }
+  body.page-home .site-nav,body.page-roads .masthead-right,body.page-products .masthead nav {
+    display:flex;
+    margin-top:12px;
+    font-size:10px;
+    gap:20px;
+  }
+  body.page-home .site-header.is-compact,body.page-roads .masthead.is-compact,body.page-products .masthead.is-compact { padding-block:9px 7px; }
+  body.page-home .site-header.is-compact .brand,body.page-roads .masthead.is-compact .wordmark,body.page-products .masthead.is-compact .brand { font-size:15px; }
+  body.page-home .site-header.is-compact .site-nav,body.page-roads .masthead.is-compact .masthead-right,body.page-products .masthead.is-compact nav {
+    margin-top:6px;
+    font-size:9px;
+    gap:18px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  body.page-home .site-header,body.page-roads .masthead,body.page-products .masthead,
+  body.page-home .site-header .brand,body.page-roads .masthead .wordmark,body.page-products .masthead .brand { transition:none; }
+}

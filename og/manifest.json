@@ -1,0 +1,31 @@
+{
+  "width": 1200,
+  "height": 630,
+  "pages": {
+    "home": {
+      "path": "og/images/home-afd0f8d28f4e.png",
+      "alt": "Atelier du Brostein. Fint tøy. Stygt vær. Sykkeltøy for landevei, brostein og dårlig dømmekraft, med et fotografi av Arenberg.",
+      "route": "/"
+    },
+    "roads": {
+      "path": "og/images/roads-9f85537b6112.png",
+      "alt": "Roads / 001. Four Days on the Stones, med ADBs eget fotografi av en brosteinsvei i Flandern.",
+      "route": "/roads/"
+    },
+    "products": {
+      "path": "og/images/products-5a0274ecc546.png",
+      "alt": "Collection 01 fra Atelier du Brostein. Jersey 01 og Bib 01 på produsentens fotografier av de første prøveplaggene.",
+      "route": "/products/"
+    },
+    "jersey-01": {
+      "path": "og/images/jersey-01-5df857080912.png",
+      "alt": "Jersey 01 fra Atelier du Brostein. Lange dager. Korte ermer. Produsentens fotografi av den mørke kortermede trøyen.",
+      "route": "/jersey-01/"
+    },
+    "bib-01": {
+      "path": "og/images/bib-01-b532a9a09097.png",
+      "alt": "Bib 01 fra Atelier du Brostein. Flere timer. Færre unnskyldninger. Produsentens fotografi av den mørke sykkelbuksen med seler.",
+      "route": "/bib-01/"
+    }
+  }
+}

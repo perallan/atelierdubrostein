@@ -43,6 +43,24 @@ Original photographs from roads actually ridden. No stock photography, no staged
 
 ## The website
 
+### Collection 01 drafts
+
+Local drafts are available at `/products/`, `/jersey-01/` and `/bib-01/`, without links from the public homepage. They currently use `noindex` and are excluded from the sitemap and `llms.txt`.
+
+Start the local preview with `node scripts/preview-products.mjs` and open `http://127.0.0.1:4173/products/`. Anonymous product feedback is saved locally through the same handler prepared for Cloudflare Worker + D1. The production feedback service has not been configured or deployed.
+
+Edit `scripts/build-products.py` and regenerate with `python3 scripts/build-products.py`. All three pages include the existing GA4 property; the Google script is not loaded on localhost. Product pages use the existing Arial/Helvetica and Impact/Arial Narrow font stacks. `interactions.css` adds shared hover and keyboard feedback across the website.
+
+See [feedback documentation](feedback/README.md) for data handling, events, checks and the Cloudflare setup.
+
+### Site exit animation
+
+`leave.css` and `leave.js` add a centered ADB wordmark and charcoal closing panels when navigating to another site in the same tab. All five HTML pages include the same files. Preview with `/products/?leave=preview` (also available on the other pages); the preview has replay and close controls.
+
+`navigation.css` and `navigation.js` provide the fixed, compacting header and URL-clean in-page scrolling across all five pages. Anchor destinations account for the compact header, preserve keyboard focus and respect reduced motion. Incoming old fragment links reach their destination before the fragment is removed from the address bar.
+
+The animation observes native navigation and never delays links, intercepts the browser's Back button or adds unload confirmation dialogs. Internal navigation keeps the existing page transitions. Modified clicks, new tabs, downloads, hash links and email links retain their normal behavior. Reduced-motion preference disables the departure animation. The overlay clears on restored/cancelled pages and has a recovery timeout. Browsers may leave too quickly to paint it; tab closure cannot guarantee an animation.
+
 The website is intentionally small.
 
 No CMS. No frontend framework. No unnecessary dependencies.

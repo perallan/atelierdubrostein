@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 32 24">
+    <title>ADB direction arrow</title>
+    <!-- Square cuts and a deliberate gap between shaft and head. -->
+    <path fill="currentColor" d="M2 11h18v2H2zM19 3l9 9-9 9-1.4-1.4 7.6-7.6-7.6-7.6z"/>
+  </symbol>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adb-product-feedback",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": false,
+  "observability": { "enabled": false },
+  "vars": { "FEEDBACK_ORIGIN": "https://atelierdubrostein.no" },
+  "routes": [
+    { "pattern": "atelierdubrostein.no/api/feedback", "zone_name": "atelierdubrostein.no" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "adb-product-feedback",
+      "database_id": "REPLACE_WITH_CREATED_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
