@@ -1,5 +1,24 @@
 [
   {
+    "id": "design",
+    "route": "/design/",
+    "title": "Et felles formspråk — ADB Design",
+    "css": "design",
+    "eyebrow": "Atelier du Brostein / Designsystem",
+    "lines": [
+      "Et felles",
+      "formspråk."
+    ],
+    "description": [
+      "Detaljene som gjør Atelier du Brostein",
+      "til Atelier du Brostein."
+    ],
+    "photos": [],
+    "photo_class": "design-grid",
+    "label": "Farger / Typografi / Komponenter",
+    "alt": "ADB Design. Et felles formspråk. Mørkt delebilde med store lyse overskrifter og ADBs fargepalett."
+  },
+  {
     "id": "home",
     "route": "/",
     "title": "Atelier du Brostein",

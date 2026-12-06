@@ -6,7 +6,7 @@ export const Produktside = {
   parameters: { docs: { description: { story: 'Utvidet og kompakt header fra produktsiden. Kontrollert klasse viser utseendet; selve scroll-overgangen testes på nettstedet med navigation.js. Bruk Storybooks viewport-verktøy for mobil.' } } },
   render: ({ compact }) => {
     const container = document.createElement('div');
-    container.className = 'page-products adb-header-specimen';
+    container.className = 'page-products adb-header-specimen sb-unstyled';
     const header = fragment('header.masthead');
     header.classList.toggle('is-compact', compact);
     header.querySelectorAll('a').forEach(a => a.addEventListener('click', event => event.preventDefault()));

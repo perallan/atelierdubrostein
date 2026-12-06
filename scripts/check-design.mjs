@@ -29,7 +29,14 @@ for(const page of ['index.html','iframe.html']) {
     assert((await stat(file)).isFile(),`Missing built asset ${attribute}`);
   }
 }
+const managerHTML=await readFile(resolve(output,'index.html'),'utf8');
+assert(managerHTML.includes('<title>Et felles formspråk — ADB Design</title>'));
+const faviconName=managerHTML.match(/href="\.\/(favicon-adb-[a-f0-9]{12}\.svg)"/)?.[1];
+assert(faviconName,'ADB favicon must have a content-hashed URL');
+assert.equal(await readFile(resolve(output,faviconName),'utf8'),await read('icon.svg'));
+assert(managerHTML.includes('property="og:image" content="https://atelierdubrostein.no/og/images/design.png"'));
 const headers=await readFile(resolve(output,'.htaccess'),'utf8');
+assert.equal(await readFile(resolve(output,'favicon.svg'),'utf8'),await read('icon.svg'),'Storybook must use the ADB favicon');
 assert(headers.includes('<Files "iframe.html">'));
 assert(!headers.startsWith('Header always set X-Robots-Tag "noindex'));
 // Symbol sprites must be standalone resources, never data URLs with fragments.

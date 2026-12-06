@@ -2,6 +2,11 @@
   "width": 1200,
   "height": 630,
   "pages": {
+    "design": {
+      "path": "og/images/design-e8e47475d53e.png",
+      "alt": "ADB Design. Et felles formspråk. Mørkt delebilde med store lyse overskrifter og ADBs fargepalett.",
+      "route": "/design/"
+    },
     "home": {
       "path": "og/images/home-4b09fc5b39e0.png",
       "alt": "Atelier du Brostein. Fint tøy. Stygt vær. Sykkeltøy for landevei, brostein og dårlig dømmekraft, med et fotografi av Arenberg.",

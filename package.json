@@ -7,7 +7,7 @@
     "check": "python3 scripts/check-products.py",
     "design:install": "npm install --prefix design",
     "design:dev": "npm --prefix design run dev",
-    "design:build": "npm --prefix design run build && node scripts/check-design.mjs",
+    "design:build": "npm --prefix design run build && node scripts/finalize-design.mjs && node scripts/check-design.mjs",
     "fonts:install": "node scripts/install-fonts.mjs",
     "design:check": "node scripts/check-design.mjs",
     "check:leave": "node --test scripts/leave.test.mjs"

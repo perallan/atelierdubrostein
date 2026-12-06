@@ -51,6 +51,7 @@ try {
     const path = `og/images/${card.id}-${hash}.png`;
     await writeFile(resolve(root, path), bytes);
     pages[card.id] = { path, alt:card.alt, route:card.route };
+    if (card.id === 'design') await writeFile(resolve(output, 'design.png'), bytes);
     console.log(`Rendered ${path} (1200 × 630, ${Math.round(bytes.length / 1024)} KiB)`);
   }
   // Publish the manifest only after every image rendered successfully. Keep old

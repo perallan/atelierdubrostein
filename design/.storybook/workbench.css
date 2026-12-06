@@ -5,6 +5,15 @@ body.page-products { padding:0; }
 .adb-specimen .swatch { height:110px; border:1px solid var(--line); margin-bottom:12px; }
 .adb-specimen code { font-size:13px; }
 .adb-specimen .sample-stack { display:grid; gap:28px; }
-.adb-header-specimen { min-height:540px; }
+.adb-header-specimen { min-height:540px; width:100%; min-width:0; }
 /* Header states are controlled examples, scoped to the example rather than fixed over Storybook. */
 body.page-products .adb-header-specimen .masthead { position:relative; }
+
+/* Docs is a flex layout: its content must shrink below table min-content width.
+   Keep wide API tables scrollable locally, never widen the whole document. */
+.sbdocs.sbdocs-content { min-width:0; width:100%; }
+.sbdocs .docblock-argstable { display:block; max-width:100%; overflow-x:auto; }
+@media(max-width:760px) {
+  .sbdocs.sbdocs-wrapper { padding:32px 16px; gap:16px; }
+  .adb-header-specimen .masthead nav { flex-wrap:wrap; }
+}
