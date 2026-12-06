@@ -51,3 +51,6 @@ temp/
 # OS / misc
 Thumbs.db
 Desktop.ini
+
+# Static Storybook export
+/design/storybook-static/

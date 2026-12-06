@@ -10,7 +10,7 @@ python3 scripts/build-og.py
 
 With the existing preview server running, open <http://127.0.0.1:4173/og/>. Individual full-size templates are at `/og/templates/home.html`, `roads.html`, `products.html`, `jersey-01.html` and `bib-01.html`.
 
-These are build-tool artboards, not regular website pages. They deliberately omit the site header, navigation scripts, transitions and analytics so the browser captures only the designed 1200 × 630 canvas. They load no webfonts and use the existing Arial/Helvetica and Impact/Arial Narrow font stacks. Product photos are original sample photographs; the artwork does not invent or edit garments.
+These are build-tool artboards, not regular website pages. They deliberately omit the site header, navigation scripts, transitions and analytics so the browser captures only the designed 1200 × 630 canvas. They use the self-hosted IBM Plex Sans body family and the existing display-heading and wordmark stacks. Run `npm run fonts:install` first; the renderer rejects a missing body font instead of silently capturing a fallback. Product photos are original sample photographs; the artwork does not invent or edit garments.
 
 ## Render and wire the metadata
 

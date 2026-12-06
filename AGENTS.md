@@ -7,6 +7,7 @@ These are project-wide working agreements approved while iterating with Per Alla
 | Responsibility | Source of truth |
 | --- | --- |
 | Existing homepage and Roads presentation | `styles.css` |
+| Semantic color and initial layout roles | `tokens.css` |
 | Collection and product presentation | `products/products.css` |
 | Link underlines, hover, keyboard feedback and arrow movement | `interactions.css` |
 | Custom icon geometry | `icons.svg` |
@@ -20,16 +21,16 @@ These are project-wide working agreements approved while iterating with Per Alla
 | Product gallery, anonymous form and product events | `products/products.js` |
 | Feedback validation and storage | `feedback/worker.mjs`, `feedback/migrations/` |
 
-Every HTML page must load `interactions.css`, `navigation.css`, `navigation.js`, `leave.css` and `leave.js`. Load shared CSS after the page stylesheet. When adding a body class or different header markup, extend the shared selectors so the page actually receives the common behavior. Do not revive page-specific header/scroll scripts.
+Every website HTML page must load the local font stylesheet, `typography.css`, `tokens.css`, `interactions.css`, `navigation.css`, `navigation.js`, `leave.css` and `leave.js`. Load shared CSS after the page stylesheet. When adding a body class or different header markup, extend the shared selectors so the page actually receives the common behavior. Do not revive page-specific header/scroll scripts.
 
-Exception: `og/index.html` and `og/templates/` are development artboards, not website pages. They intentionally omit navigation, site effects and analytics and must not be treated as new public routes.
+Exception: `design/` is an isolated Storybook workbench; its previews use shared site CSS without production analytics, submission handlers or automatic site navigation/exit scripts. `og/index.html` and `og/templates/` are development artboards, not website pages. They intentionally omit navigation, site effects and analytics and must not be treated as new public routes.
 
 ## Visual identity
 
 - Preserve the existing black, charcoal and off-white ADB identity and the voice of Collection 01.
 - Keep **Fint tøy. Stygt vær.** as the brand motto. Use straightforward Norwegian product copy with dry humor where it belongs. Preserve the brand's wording rather than replacing it with generic sales language.
 - The main punchline is exactly: **Sykkeltøy for landevei, brostein og dårlig dømmekraft.** Keep the complete wording.
-- Keep the existing fonts. Do not add font families, external font imports or icon fonts. Product pages use Arial/Helvetica and Impact/Arial Narrow; retain established typography on the other pages.
+- IBM Plex Sans is the approved body font (chosen by Per Allan on 6 December 2026) for site copy, navigation, buttons and forms. Use the shared `--font-body` variable from `typography.css` and self-hosted WOFF2 faces in `fonts/ibm-plex-sans.css`. Arial/Helvetica remain fallbacks. Preserve existing wordmarks, Impact/Arial Narrow display headings and intentionally editorial serif treatments. Do not add other font families or icon fonts. Run `npm run fonts:install` when the local font files are missing; never claim the selected font is rendered before verifying loading.
 - Vaskelapper and hangtags currently exist only as design sketches, not physical or approved production labels. Never present unconfirmed fibre composition, care instructions, pad specifications or size mappings as facts.
 - Show the care-label and hangtag designs with a small “Foreløpig utforming – oppdateres fortløpende” disclaimer. Use the per-garment SVG care-label variant, not a Jersey 01 label on Bib 01. Leave size and fibre composition unconfirmed until verified; keep those data out of Product JSON-LD.
 - Label artwork must be actual vector geometry and text with transparent surroundings, not a raster image embedded in SVG or a screenshot with a mismatched backdrop. Use existing system fonts. Preserve true transparent hang holes. Present sketches directly on the section background with generous, aligned space; use the same paper background in enlargement so dark care-label text stays legible. Source sketches are references, not finished presentation assets.
@@ -78,7 +79,7 @@ Use `--header-expanded-height` and `--header-compact-height` in the shared style
 
 The current direction is a short charcoal closure toward a central seam, a centered version of the site's wordmark and the motto below it. Reuse the existing wordmark and fonts. Panel motion is approximately 180ms; it is decorative, not a loading indicator. It applies to same-tab departures to other sites. Internal page navigation retains its own transitions. Do not expand the behavior to tab switching, every scroll or form submission.
 
-Keep `?leave=preview` available on every page with replay and close controls. Closing the preview must preserve other query parameters. Never add artificial navigation delays to make the effect visible: quick navigations and closing tabs may provide no opportunity to paint. Clear the overlay after cancelled navigation and history restoration, and keep a recovery timeout. Reduced-motion users get no animated departure.
+Keep `?leave=preview` available on every page with replay and close controls. Closing the preview must preserve other query parameters. Never add artificial navigation delays to make the effect visible: quick navigations and closing tabs may provide no opportunity to paint. Clear the overlay after cancelled navigation and history restoration, and keep the completed departure frame visible until navigation finishes or is explicitly cancelled. Never dismiss a real exit overlay on a timer. Reduced-motion users get no animated departure.
 
 ## Pages and editing
 
@@ -95,7 +96,7 @@ Keep `?leave=preview` available on every page with replay and close controls. Cl
 
 ## Checks
 
-For any new page or changed shared component, review normal and compact headers at desktop and mobile widths, text-link and full-card hover, keyboard focus, arrow/underline separation, open accordion spacing, hash-free scrolling and reduced-motion behavior. Review the existing pages affected by a shared change as well as the new page. Do not add a new font request, duplicate analytics, or drift into a page-specific interaction pattern.
+For any new page or changed shared component, review normal and compact headers at desktop and mobile widths, text-link and full-card hover, keyboard focus, arrow/underline separation, open accordion spacing, hash-free scrolling and reduced-motion behavior. Review the existing pages affected by a shared change as well as the new page. Do not add an unapproved font request, duplicate analytics, or drift into a page-specific interaction pattern.
 
 After product content changes, run:
 
@@ -105,3 +106,50 @@ python3 scripts/check-products.py
 ```
 
 For feedback handler changes, run `node --test feedback/worker.test.mjs`. Run `git diff --check` before finishing. Use the local preview (`node scripts/preview-products.mjs`) to review responsive layout and interaction where browser access is available. Report when visual inspection was unavailable; DOM checks do not establish visual correctness.
+
+## Design workbench
+
+Storybook lives in `design/`, with separate development dependencies. Start with `npm run design:install`, then `npm run design:dev`. Examples import the actual site CSS and extract existing generated product markup; do not copy components into a second style system. `design/.storybook/workbench.css` is for specimen framing only. Document simulated behavior explicitly and never send real feedback or analytics from stories. Production behavior remains in the existing shared sources. Per Allan approved public search indexing on 6 December 2026: the workbench manager uses `index, follow`; raw duplicate iframe canvases retain `noindex, follow`. Run `npm run design:build` before publishing the static output separately; do not FTP Storybook sources or dependencies to the website.
+
+The design workbench starts with a standalone `Start` documentation page (`design/stories/Start.mdx`), followed by numerically ordered independent sections and subpages. Do not nest the library under Start. Its introductory text and graphical cards must link to every existing subpage; keep their targets and the explicit Storybook menu order in sync.
+
+## Accessibility and clean controls
+
+- Target WCAG 2.2 AA. WCAG 3 is still a draft; do not describe it as the conformance baseline. These are implementation rules, not a claim of full-site conformance.
+- Minimum text contrast is 4.5:1 (large text 3:1). Essential control boundaries/icons need 3:1 against adjacent colors. Keep decorative divider colors separate from readable text and essential control borders. Check normal, hover, focus, error and pending states after the browser cascade, not only token values.
+- Buttons and full-card links have no text underlines, including in Storybook Docs. Buttons use clear surfaces/borders with deliberate hover and keyboard focus. Plain prose links retain a non-color visual cue; do not remove their affordance indiscriminately. Underline-only directional links continue to use the shared label/arrow pattern where appropriate.
+- No default blue links or accidental Storybook prose styles in ADB-designed pages. Apply the ADB docs theme and scoped resets without changing the production component styles to compensate for workbench defaults.
+- Keep a visible focus outline, prevent focused controls being obscured, use semantic controls and visible form labels, and announce feedback states. Project button target goal is 44 × 44 CSS pixels (WCAG 2.2 AA minimum 24 × 24 with exceptions). Check 200% text resizing, 320px reflow and reduced motion.
+- The design workbench has a numbered Accessibility page with guidance and calculated color-pair examples. Calculated ratios and a successful build do not constitute a rendered contrast audit or full accessibility certification.
+- Use correct Norwegian display names in Storybook, including Spørsmål and Størrelse. ASCII export identifiers may remain stable for URLs.
+
+- Button surfaces stay stationary on hover: use color, border and surface transitions, never translate the whole button. Directional icons may retain the small shared arrow movement. Center button labels independently of their icon and inherit the button state color.
+- Standalone designed Storybook documentation belongs inside `sb-unstyled` to opt out of generated prose rules. Set heading continuation lines to inherit the full heading font; do not let generic span typography replace the existing heading stack.
+
+### Approved body typography
+
+Per Allan chose IBM Plex Sans for both the design system and website on 6 December 2026. The earlier Barlow and Archivo trials are retired. The Typography comparison keeps Arial/Helvetica only as a historical reference and defaults to IBM Plex Sans. There are no runtime Google Fonts requests for the new body family. `scripts/install-fonts.mjs` downloads Latin/Latin-extended variable WOFF2 files and the OFL license, writes content-hashed files, then regenerates page references. The checked-in bootstrap face stylesheet uses fallbacks until installation succeeds; do not publish it as completed typography. OG rendering must confirm the real font loaded before creating new PNGs. SVG production-label sketches retain their separately drawn artwork typography.
+
+The approved design-system hosting target is `https://atelierdubrostein.no/design/` on the existing webhotel. Build with relative asset paths and upload only the contents of `design/storybook-static/`, including its indexing `.htaccess`, to that subdirectory. Keep internal Storybook links subpath-safe; no separate subdomain or hosting service is needed. Hosting choice is not evidence of completed upload or production verification.
+
+Logo/icon documentation is in `design/stories/brand.stories.js`; spacing/layout documentation is in `design/stories/layout.stories.js`. Use the existing wordmark, `icon.svg` and shared arrow sprite. Distinguish the documented reference spacing scale from existing production values; do not imply a whole-site token migration has happened.
+
+
+### Browser-UI departures
+
+`leave.js` observes external clicks/native navigation and uses a passive `beforeunload` fallback for bookmark/address-bar departures that do not expose an early destination event. Never call preventDefault, assign returnValue or delay navigation. Suppress known internal links, reloads and same-origin form submissions; beforeunload alone cannot determine the destination, so document the limitation for unclassified departures. Keep the overlay through pagehide and clear on pageshow/navigation abort or explicit Escape/pointer recovery. Do not use a timeout to dismiss the completed exit frame while the next page may still be loading. Reduced-motion users get no departure animation. A unit test does not prove the browser painted a frame: test an actual bookmark and Back in the target browser. Firefox may disable its BFCache when a beforeunload listener is present; verify the tradeoff during browser review.
+
+Run `npm run check:leave` for exit event logic, and `npm run design:build` for the static workbench and its artifact checks. The Bevegelse story is an isolated CSS demo, not a second navigation implementation.
+
+Storybook must import the shared SVG symbol sprite with `?url&no-inline`. External `<use>` references need a real same-origin resource; Vite-inlined data URLs can render blank. The design artifact checker verifies that the emitted SVG contains the original symbol geometry.
+
+Image guidance lives in `design/stories/media.stories.js`; voice guidance lives in `design/stories/tone.stories.js`. Use original sample images, actual source dimensions in srcset, useful alt text and captions explaining source/status. Label sketches remain provisional per garment. Preserve the exact motto and punchline. Keep humor out of technical care instructions and error recovery; success copy requires confirmed storage. Storybook image enlargement is a local demonstration with no GA events.
+
+
+### v1 workflow and reference
+
+`tokens.css` is the source of truth for the first semantic color/control/layout roles. Product styles consume those roles and preserve their previous values; the rest of the site is only partially migrated. Keep legacy ink/paper semantics separate, especially on Roads. New shared styles should use semantic role names. Upload token dependencies before updated styles/HTML and refresh asset hashes after changes.
+
+Jersey 01 is the reference page for integration review. The manual checklist is in `design/stories/reference.stories.js`; checking a local box is not recorded test evidence. Workflow documentation is in `design/stories/workflow.stories.js`. Status and change records live in `design/status.json` and are rendered by `status.stories.js`. Update the record for shared design decisions and distinguish approved direction, implemented code, manual verification and publication. The current v1 is ready for review, not declared fully audited or deployed. Do not introduce commerce components before the sale flow is defined.
+
+Filled-button keyboard focus must change the surface/text colors as well as show a 3px semantic focus ring with a 5px gap. Do not derive a filled button ring from currentColor: dark button text makes it invisible against the dark page. Secondary buttons invert to a light surface. Keep focus stationary and visible on both dark and paper sections.

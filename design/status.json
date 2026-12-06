@@ -1,0 +1,52 @@
+{
+  "version": "v1",
+  "stage": "Til gjennomgang",
+  "reference": "/jersey-01/",
+  "updated": "2026-12-06",
+  "decisions": [
+    {
+      "area": "Visuell retning",
+      "status": "Godkjent retning",
+      "detail": "IBM Plex Sans, mørk palett, eksisterende ordmerke og store Impact-overskrifter."
+    },
+    {
+      "area": "Lenker og bevegelse",
+      "status": "Implementert",
+      "detail": "Egne SVG-piler, rene knapper, hover/fokus og et avskjedsstempel som står mens neste side laster."
+    },
+    {
+      "area": "Automatiske kontroller",
+      "status": "Tilgjengelige",
+      "detail": "Bygg, lenker, meny, lokale fonter, SVG-sprite, metadata og exit-hendelser har egne kontroller. Resultatet gjelder den revisjonen som faktisk testes."
+    },
+    {
+      "area": "Nettleser og tilgjengelighet",
+      "status": "Manuell gjennomgang gjenstår",
+      "detail": "En samlet runde på mobil/desktop, med tastatur, zoom og faktiske browser-avreiser er ikke ferdig verifisert."
+    },
+    {
+      "area": "Produktspesifikasjoner og merking",
+      "status": "Venter på leverandør",
+      "detail": "Materialer, vask og endelig størrelsesmerking må bekreftes før skisser blir produksjonsopplysninger."
+    },
+    {
+      "area": "Designsystem i produksjon",
+      "status": "Utsatt",
+      "detail": "Planlagt URL er /design/. Et lokalt bygg eller et Git-commit bekrefter ikke FTP-publisering."
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-06",
+      "title": "Første v1-grunnlag",
+      "items": [
+        "Valgt IBM Plex Sans og opprettet lokal hosting av fontfiler med OFL-lisens.",
+        "Samlet faktiske komponenter i Storybook 11.0.2 med egen Start-side og nummerert navigasjon.",
+        "Dokumentert farger, logo, ikoner, spacing, bilder, språk, tilgjengelighet og bevegelse.",
+        "Lagt til første semantiske tokens, sideoppskrift og Jersey 01 som referanseside.",
+        "Utvidet exit-effekten til browser-avreise; ferdig sluttilstand beholdes under langsom lasting.",
+        "Forsterket knappfokus etter tastaturtest: fargeskifte, eksplisitt lys ramme og mørkt mellomrom."
+      ]
+    }
+  ]
+}

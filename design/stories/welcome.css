@@ -1,0 +1,72 @@
+/* Start is inside Storybook's sb-unstyled boundary: these are composition rules,
+   while colors, typography stacks, buttons and icons come from the actual site. */
+.ds-start-document { color:var(--paper); font-family:var(--font-body); }
+.ds-home { width:100%; max-width:1500px; background:var(--ink); color:var(--paper); }
+.ds-masthead { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:32px clamp(24px,5vw,80px); border-bottom:1px solid var(--line); }
+.ds-wordmark { font:800 23px/.84 Arial,Helvetica,sans-serif; letter-spacing:-1.2px; }
+.ds-edition { font-size:12px; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); }
+.ds-hero { position:relative; isolation:isolate; overflow:hidden; padding:80px clamp(24px,5vw,80px) 58px; border-bottom:1px solid var(--line); }
+.ds-start-document .ds-hero h1 { font:900 clamp(56px,7vw,112px)/.92 Impact,'Arial Narrow',sans-serif; letter-spacing:-.025em; text-transform:uppercase; color:var(--paper); max-width:950px; }
+.ds-start-document .ds-hero h1 .ds-title-line { display:block; font:inherit; letter-spacing:inherit; line-height:inherit; text-transform:inherit; color:var(--muted); }
+.ds-intro { color:var(--paper); font-size:clamp(22px,2.6vw,34px); line-height:1.3; max-width:650px; }
+.ds-description { color:var(--muted); max-width:530px; font-size:16px; }
+.ds-caption { margin:36px 0 0; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.12em; }
+.ds-start-document .eyebrow { color:var(--muted); font-size:12px; }
+.ds-hero-stones { position:absolute; z-index:-1; width:75%; right:-18%; top:10%; transform:rotate(-15deg); color:var(--muted); opacity:.17; mask-image:linear-gradient(90deg,transparent,#000); }
+.ds-hero-stones svg { width:100%; height:auto; }
+.ds-group { padding:48px clamp(24px,5vw,80px) 16px; }
+.ds-group-heading { margin-bottom:28px; }
+.ds-group-heading .eyebrow { margin-bottom:12px; }
+.ds-group-heading h2 { font:900 clamp(32px,4vw,48px)/1.1 Impact,'Arial Narrow',sans-serif; text-transform:uppercase; color:var(--paper); border-bottom:1px solid var(--line); padding-bottom:18px; margin:0 0 18px; }
+.ds-group-heading > p:last-child { color:var(--muted); font-size:15px; }
+.ds-entries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.ds-start-document .ds-entry:any-link { display:block; min-width:0; color:var(--paper); text-decoration:none; border:1px solid #77786d; }
+.ds-start-document .ds-entry * { text-decoration:none; }
+.ds-entry-art { height:clamp(160px,19vw,250px); background:#191917; overflow:hidden; color:var(--muted); border-bottom:1px solid var(--line); transition:background-color 180ms ease,color 180ms ease; }
+.ds-entry-art svg { width:100%; height:100%; }
+.ds-type-art { display:flex; height:100%; align-items:center; justify-content:center; gap:28px; font:900 clamp(65px,9vw,120px)/1 Impact,'Arial Narrow',sans-serif; }
+.ds-type-art span { color:var(--paper); }
+.ds-color-art { display:flex; height:100%; }
+.ds-color-art span { flex:1; }
+.ds-entry-copy { padding:30px clamp(24px,3vw,48px) 42px; }
+.ds-entry-copy .eyebrow { line-height:1.8; margin-bottom:16px; }
+.ds-entry-copy h3 { color:var(--paper); font:700 clamp(19px,2.2vw,27px)/1.2 var(--font-body); margin:0 0 16px; }
+.ds-entry-copy > p:not(.eyebrow) { color:var(--muted); font-size:14px; max-width:340px; }
+/* Reserve equal left/right space so the label is centered independently of the
+   absolutely positioned arrow. Labels inherit color in every button state. */
+.ds-start-document .ds-home :where(a.button:any-link,.ds-card-button) {
+ position:relative; display:inline-flex; align-items:center; justify-content:center;
+ min-height:48px; padding:14px 52px; border:1px solid var(--paper); border-radius:0;
+ font:700 12px/1.5 var(--font-body); letter-spacing:.1em; text-transform:uppercase;
+ text-align:center; text-decoration:none; background:var(--paper); color:var(--ink);
+ transform:none; translate:none;
+ transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease;
+}
+.ds-start-document .ds-home .ds-card-button { background:transparent; color:var(--paper); margin-top:12px; }
+.ds-start-document .ds-home .ds-button-label { display:block; font:inherit; letter-spacing:inherit; line-height:inherit; color:inherit; text-align:center; padding:0; margin:0; }
+.ds-start-document .ds-home .button > .adb-arrow { position:absolute; right:20px; top:calc(50% - .575em); color:inherit; }
+.ds-start-document .ds-home :is(a,button):focus-visible { outline:3px solid var(--paper); outline-offset:5px; }
+.ds-start-document .ds-home .ds-entry:focus-visible { outline-offset:-5px; }
+.ds-start-document .ds-home a.button:any-link:focus-visible { color:var(--paper); background:var(--ink); }
+.ds-start-document .ds-home .ds-entry:focus-visible .ds-card-button { color:var(--ink); background:var(--paper); }
+.ds-entry:focus-visible .ds-entry-art { background:#242420; color:var(--paper); }
+.ds-footer { padding:30px clamp(24px,5vw,80px); font-size:12px; color:var(--muted); }
+.sbdocs-wrapper:has(.ds-start-document) { background:var(--ink); padding:0; }
+.sbdocs-content:has(.ds-start-document) { max-width:1500px; }
+@media(hover:hover) and (pointer:fine) {
+ .ds-start-document .ds-home a.button:any-link:hover { color:var(--paper); background:var(--ink); transform:none; translate:none; }
+ .ds-start-document .ds-home .ds-entry:hover .ds-card-button { color:var(--ink); background:var(--paper); }
+ .ds-entry:hover .ds-entry-art { background:#242420; color:var(--paper); }
+}
+@media(max-width:760px) {
+ .ds-masthead { padding-block:24px; }
+ .ds-edition { max-width:120px; text-align:right; line-height:1.8; }
+ .ds-hero { padding-top:55px; }
+ .ds-entries { grid-template-columns:1fr; }
+ .ds-entry-art { height:190px; }
+ .ds-type-art { font-size:100px; }
+ .ds-hero-stones { width:120%; right:-60%; top:25%; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .ds-entry-art,.ds-start-document .ds-home .button { transition:none; }
+}

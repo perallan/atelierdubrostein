@@ -1,0 +1,10 @@
+/* Workbench framing only; actual components come from the shared site styles. */
+body.page-products { padding:0; }
+.adb-specimen { max-width:1050px; padding:clamp(24px,5vw,64px); }
+.adb-specimen .sample-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:24px; }
+.adb-specimen .swatch { height:110px; border:1px solid var(--line); margin-bottom:12px; }
+.adb-specimen code { font-size:13px; }
+.adb-specimen .sample-stack { display:grid; gap:28px; }
+.adb-header-specimen { min-height:540px; }
+/* Header states are controlled examples, scoped to the example rather than fixed over Storybook. */
+body.page-products .adb-header-specimen .masthead { position:relative; }

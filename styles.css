@@ -21,7 +21,7 @@ body.page-home {
   margin: 0;
   background: var(--ink);
   color: var(--chalk);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.55;
 }
@@ -467,7 +467,7 @@ body.page-roads {
   --muted: #96958f;
   --edge: #34332e;
   --pad: clamp(22px,4vw,72px);
-  font-family: "DM Sans",Arial,sans-serif;
+  font-family: var(--font-body);
   font-synthesis: none;
 }
 

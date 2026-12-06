@@ -1,0 +1,6 @@
+# Public design documentation may be indexed. Exclude raw duplicate canvases.
+Header unset X-Robots-Tag
+Header always unset X-Robots-Tag
+<Files "iframe.html">
+  Header always set X-Robots-Tag "noindex, follow"
+</Files>

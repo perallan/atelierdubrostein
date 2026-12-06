@@ -10,8 +10,23 @@ body :is(a,button,input,select,textarea,summary):focus-visible {
 body :is(.button,.photo-button,.close) {
   transition:background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 220ms ease;
 }
+body .button { text-align:center; text-decoration:none; }
 body :is(.button,.photo-button):focus-visible { outline-width:3px; }
-body .button:focus-visible { background:var(--chalk,var(--paper)); color:var(--ink); }
+/* Filled buttons have dark text: currentColor would hide their focus ring on
+   a dark page. Use explicit semantic colors and a dark gap around the surface. */
+body .button:focus-visible {
+  background:var(--surface,#101010);
+  color:var(--text-primary,#eeede7);
+  outline-width:3px;
+  outline-style:solid;
+  outline-color:var(--focus-ring,#eeede7);
+  outline-offset:5px;
+  box-shadow:0 0 0 5px var(--surface,#101010);
+}
+body .button.secondary:focus-visible {
+  background:var(--text-primary,#eeede7);
+  color:var(--surface,#101010);
+}
 body .button:disabled { cursor:default; }
 body form[aria-busy="true"] .button:disabled { cursor:wait; }
 body :is(.section-nav,.masthead nav,.site-nav) a {
@@ -82,7 +97,7 @@ body :is(select,textarea) { transition:border-color 180ms ease,background-color 
   body a:hover { text-decoration-color:currentColor; text-decoration-thickness:2px; }
   body .brand:hover { opacity:.78; }
   body :is(.section-nav,.masthead nav,.site-nav) a:hover::after { right:0; }
-  body .button:not(:disabled):hover { transform:translateY(-2px); }
+  body .button.secondary:not(:disabled):hover { background:var(--paper); color:var(--ink); }
   body .adb-link:hover .adb-link__label,
   body .product-card > a:hover .adb-link__label { background-size:100% 2px,100% 1px; }
   body a:hover .adb-arrow--right { translate:3px 0; }

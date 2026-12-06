@@ -22,34 +22,41 @@
   overlay.append(stamp);
   document.body.append(overlay);
 
-  let watchdog;
-  let releaseTimer;
   let previewTimer;
+  let departureHint;
+  let hintTimer;
+  function rememberDeparture(kind) {
+    departureHint = kind;
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { departureHint = undefined; }, 1600);
+  }
   function reset() {
-    clearTimeout(watchdog);
-    clearTimeout(releaseTimer);
+    clearTimeout(hintTimer);
+    departureHint = undefined;
     overlay.classList.remove('is-active', 'is-releasing');
   }
   function show() {
     if (reducedMotion.matches && !preview) return;
-    clearTimeout(releaseTimer);
     overlay.classList.remove('is-releasing');
     overlay.classList.add('is-active');
-    // A blocked/cancelled navigation must not leave the current page obscured.
-    clearTimeout(watchdog);
-    watchdog = setTimeout(reset, 1600);
+    // Keep the completed frame for as long as the destination takes to load.
   }
   function isExternalDocument(url) {
     return /^https?:$/.test(url.protocol) && url.origin !== location.origin;
   }
 
-  // Current browsers expose the start of browser and link navigations. Observe
-  // only: do not intercept, preventDefault or add an artificial timer to links.
+  // Native events supply a destination when available. Browser-UI departures
+  // (address bar/bookmarks) do not consistently reach this event, hence the
+  // passive beforeunload fallback below. Never intercept these navigations.
   if (window.navigation?.addEventListener) {
     window.navigation.addEventListener('navigate', event => {
       if (event.defaultPrevented || event.destination.sameDocument || event.downloadRequest) return;
       const target = new URL(event.destination.url);
-      if (!isExternalDocument(target)) return;
+      if (event.navigationType === 'reload' || !isExternalDocument(target)) {
+        rememberDeparture('skip');
+        return;
+      }
+      rememberDeparture('external');
       show();
       event.signal?.addEventListener('abort', reset, { once:true });
     });
@@ -64,11 +71,43 @@
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
         link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const target = new URL(link.href, location.href);
-    if (isExternalDocument(target)) show();
+    if (isExternalDocument(target)) {
+      rememberDeparture('external');
+      show();
+    } else {
+      // Do not mistake known internal links or protocol hand-offs for an
+      // unknown bookmark departure when beforeunload follows this click.
+      rememberDeparture('skip');
+    }
   });
 
+  document.addEventListener('submit', event => {
+    if (event.defaultPrevented || (event.target.target && event.target.target !== '_self')) return;
+    const target = new URL(event.target.action || location.href, location.href);
+    rememberDeparture(isExternalDocument(target) ? 'external' : 'skip');
+  });
+
+  // Observe a departure initiated outside the document, such as a bookmark.
+  // No preventDefault, returnValue or return string: no dialog or delay.
+  // The destination is unavailable here. Known internal/reload departures are
+  // suppressed; unclassified browser departures get the same short effect.
+  window.addEventListener('beforeunload', event => {
+    if (event.defaultPrevented || departureHint === 'skip') return;
+    show();
+  }, { passive:true });
+
   window.addEventListener('pageshow', reset);
-  window.addEventListener('pagehide', reset);
+  // Explicit recovery after the user stops a browser-UI navigation. There is
+  // no destination/abort signal for every bookmark departure, so never infer
+  // cancellation from elapsed time: a slow destination may still be loading.
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') reset();
+  });
+  document.addEventListener('pointerdown', () => {
+    if (!preview) reset();
+  }, { passive:true });
+  // Do not reset on pagehide: that can erase the outgoing effect before the
+  // browser paints it. pageshow clears it on BFCache/back restoration instead.
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) reset(); });
 
   if (preview) {
@@ -88,12 +127,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (!previewOpen) return;
         show();
-        clearTimeout(watchdog);
-        previewTimer = setTimeout(() => {
-          overlay.classList.add('is-releasing');
-          releaseTimer = setTimeout(reset, reducedMotion.matches ? 0 : 200);
-        }, 1100);
-      }));
+          }));
     }
     replay.addEventListener('click', playPreview);
     const close = document.createElement('button');

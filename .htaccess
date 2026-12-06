@@ -13,6 +13,7 @@ RewriteRule ^(.+)$ https://atelierdubrostein.no/$1/ [L,R=301]
 
 # Tegnsett for tekstfilene
 AddType text/markdown .md
+AddType font/woff2 .woff2
 AddCharset utf-8 .md .txt .xml
 
 # Markdown-kopien skal ikke vises i søkeresultatene

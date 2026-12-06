@@ -4,7 +4,7 @@
 
 **Sykkeltøy for landevei, brostein og dårlig dømmekraft.**
 
-An independent Norwegian cycling project, built around functional apparel, a distinct visual identity and a particular affection for cobblestones, bad weather and long days on the bike.
+An independent Norwegian cycling project, built around functional apparel, a distinct visual identity and a particular affection for cobblestones, bad weather and long days on the bike. This repository contains the static website, its ADB design system, product-page generators and an anonymous feedback service on Cloudflare Workers + D1.
 
 [atelierdubrostein.no](https://atelierdubrostein.no/)
 
@@ -55,18 +55,65 @@ Edit product content in `scripts/build-products.py`, then regenerate the HTML, M
 python3 scripts/build-products.py
 python3 scripts/check-products.py
 node --test feedback/worker.test.mjs
+npm run check:leave
 git diff --check
 ```
 
 The checks cover product links, assets, metadata, structured data, FAQ parity, analytics privacy and feedback storage behavior. Also review changed UI at desktop and mobile widths, including keyboard focus and reduced motion. Automated checks do not replace visual review.
 
-[AGENTS.md](AGENTS.md) is the source of truth for the site's shared design and implementation rules: existing fonts, custom SVG arrows, label-only underlines, visible hover/focus, generous accordion spacing, fixed compacting headers, clean scroll URLs, form behavior and motion. Apply these across the entire site.
+[AGENTS.md](AGENTS.md) is the source of truth for the site's shared design and implementation rules: approved typography, custom SVG arrows, label-only underlines, visible hover/focus, generous accordion spacing, fixed compacting headers, clean scroll URLs, form behavior and motion. Apply these across the entire site.
+
+## ADB design system
+
+The design system runs on **Storybook 11.0.2** in `design/`, using the actual website styles and generated component markup. Its current v1 is **ready for review**, with **17 documentation pages** and **16 graphic entries from Start**.
+
+| Section | Contents |
+| --- | --- |
+| Start | Introduction and cards linking to every documentation section |
+| 01 Foundations | Colors, typography, WCAG 2.2 AA guidance, logo/icons, spacing/layout, images, voice and semantic tokens |
+| 02 Components | Links, buttons, product-card entry, keyboard focus, FAQ and size guide |
+| 03 Patterns | Header states, anonymous-feedback states and motion |
+| 04 Workflow | New-page recipe, source-file map, Jersey 01 review checklist, status and change records |
+
+```sh
+npm run design:install
+npm run design:dev
+```
+
+Open [Start](http://127.0.0.1:6006/?path=/docs/start--docs). The website can run separately on port 4173 for real integration testing.
+
+```sh
+npm run design:build
+```
+
+The build exports static files and runs `scripts/check-design.mjs`. It checks documentation order, Start-card destinations, Norwegian labels, subpath-safe entry assets, indexing settings, the external SVG symbol sprite and font checksums. `npm run design:check` repeats those artifact checks against an existing build.
+
+**Deployment is deferred.** The selected target is `https://atelierdubrostein.no/design/` on the existing webhotel. When ready, upload only the contents of `design/storybook-static/`, including `.htaccess`, to `/design/`. No separate hosting service or subdomain is needed. The documentation manager permits indexing; raw duplicate iframe canvases retain `noindex, follow`.
+
+`design/status.json` records v1 status and decisions. Jersey 01 is the reference page for integration review. Its checklist covers responsive layout, fonts, keyboard use, zoom, galleries, form states, reduced motion, browser departures and Back restoration. Checklist boxes are temporary notes, not persisted test evidence.
+
+The core visual direction has been approved during iteration. Static checks and targeted DOM/event checks pass; a complete manual browser/accessibility review is still pending. Contrast calculations do not certify full WCAG conformance. Storybook feedback and image demos do not send production submissions or analytics.
+
+See [design/README.md](design/README.md) for the workbench and [AGENTS.md](AGENTS.md) for the project-wide rules.
+
+## Body typography
+
+IBM Plex Sans is selected for body text, navigation, buttons and forms across the website and design workbench. Display headings and existing wordmarks retain their typography. The shared family is `--font-body` in `typography.css`. All five pages also load `tokens.css` for semantic roles. Upload it with updated styles and HTML.
+
+```sh
+npm run fonts:install
+```
+
+This downloads licensed Latin and Latin-extended WOFF2 files, creates self-hosted face rules, records checksums and refreshes HTML references. The selected WOFF2 files, license and checksum manifest are now present in `fonts/`. The command reinstalls them when needed and refreshes HTML asset references. Keep font files and the license together in Git and FTP uploads; a missing font must not be mistaken for a verified fallback-free rendering. Restart Storybook, review layout and font loading, then regenerate OG PNGs with `npm run og:render`. Upload fonts and changed styles before HTML. See [fonts/README.md](fonts/README.md).
 
 ## Shared presentation
 
 | Responsibility | Files |
 | --- | --- |
 | Home and Roads styles | `styles.css` |
+| Semantic colors and initial layout roles | `tokens.css` |
+| Self-hosted IBM Plex Sans and the shared family | `fonts/`, `typography.css` |
+| Design-system decisions and release stage | `design/status.json` |
 | Product styles, gallery, feedback and events | `products/products.css`, `products/products.js` |
 | Shared hover, focus, underlines and directional arrows | `interactions.css`, `icons.svg` |
 | Fixed header and fragment-free in-page scrolling | `navigation.css`, `navigation.js` |
@@ -77,9 +124,13 @@ The checks cover product links, assets, metadata, structured data, FAQ parity, a
 | Feedback API and database schema | `feedback/worker.mjs`, `feedback/migrations/` |
 | Canonical host and directory redirects | `.htaccess` |
 
+Semantic tokens are introduced incrementally. Product colors, control borders, section spacing and content widths use the first set, with established values preserved. The homepage and Roads also load `tokens.css`; this is not a claim that all their styles have been migrated. Legacy ink/paper names have different meanings on Roads, so new shared components use semantic roles.
+
+Buttons remain stationary on hover. Keyboard focus inverts the button surface/text and adds an explicit light 3px ring with a 5px gap, independent of the text color. Text-link underlines stop before the shared arrow.
+
 The header stays fixed and compacts after 64px of scrolling. In-page navigation scrolls to its target without leaving hash fragments in the address bar. Directory pages use trailing slashes; the server permanently redirects `/products` to `/products/` while retaining query parameters.
 
-The site-exit effect closes charcoal panels around the centered ADB wordmark on same-tab departures to another site. Test it on any page with `?leave=preview`, for example <http://127.0.0.1:4173/jersey-01/?leave=preview>. It never delays navigation and respects reduced motion; fast departures and tab closure may provide no opportunity to paint.
+The site-exit effect closes charcoal panels around the centered ADB wordmark on external link departures. A passive beforeunload fallback also covers unclassified departures from bookmarks or the address bar; that fallback has no destination URL. Known internal navigation, reloads and same-origin form submissions are suppressed when identified. The overlay stays through pagehide and clears on pageshow or a real abort. A slow destination keeps the completed frame visible; Escape or renewed pointer interaction recovers a stopped browser-UI departure. Test it on any page with `?leave=preview`, for example <http://127.0.0.1:4173/jersey-01/?leave=preview>. It never delays navigation and respects reduced motion; fast departures and tab closure may provide no opportunity to paint.
 
 ## Anonymous feedback and measurement
 
@@ -104,7 +155,7 @@ npm install
 npm run og:render
 ```
 
-The pinned `playwright-core` dependency is a local build tool, not a production dependency. The command builds five artboards, renders the PNGs, writes `og/manifest.json` and updates social metadata on all five pages. Inspect the results at <http://127.0.0.1:4173/og/> and in `og/images/`.
+The pinned `playwright-core` dependency is a local build tool, not a production dependency. The renderer verifies that the real local IBM Plex Sans face loaded before capturing; missing fonts fail instead of silently producing fallback-font PNGs. The command builds five artboards, renders the PNGs, writes `og/manifest.json` and updates social metadata on all five pages. Inspect the results at <http://127.0.0.1:4173/og/> and in `og/images/`.
 
 Image filenames contain a content hash. Preserve old images so existing shares keep working. The Collection 01 preview has been verified in Facebook Sharing Debugger and in the published Facebook post.
 
@@ -120,7 +171,7 @@ GitHub stores the source and generated outputs. The current publishing workflow 
 4. Upload the root `.htaccess` when server rules change. Ensure the FTP client shows hidden files.
 5. Check production pages, asset loading, redirects and form behavior. Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to refresh and inspect a changed share preview. Purge relevant Cloudflare cache entries if stale files persist; incognito does not bypass CDN caching.
 
-Do not upload `node_modules/`, build scripts, `feedback/`, local databases or development OG templates/gallery. The feedback Worker is deployed separately through Cloudflare; FTP does not update it. See the component documentation before changing its deployed code or schema.
+Do not upload `node_modules/`, build scripts, `feedback/`, local databases, Storybook source files or development OG templates/gallery. The design-system export is a separate upload when it is ready. The feedback Worker is deployed separately through Cloudflare; FTP does not update it. See the component documentation before changing its deployed code or schema.
 
 ## Discoverability
 

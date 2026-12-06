@@ -1,0 +1,4 @@
+.motion-frame { position:relative; isolation:isolate; overflow:hidden; min-height:380px; padding:48px; border:1px solid #77786d; background:#191917; }
+.motion-frame .adb-leave { position:absolute; z-index:2; }
+.motion-frame .lead { margin-top:44px; }
+@media(max-width:760px) { .motion-frame { padding:28px; min-height:320px; } }

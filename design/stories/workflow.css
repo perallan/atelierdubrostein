@@ -1,0 +1,16 @@
+.workflow-steps { padding-left:24px; }
+.workflow-steps > li { padding-left:10px; margin-block:30px; }
+.workflow-resource-list { margin-block:32px; }
+.workflow-resource-list > div { border-top:1px solid var(--border-subtle); padding:20px 0; }
+.workflow-resource-list p { color:var(--text-secondary); margin:8px 0 0; }
+.reference-checklist { margin-block:32px; }
+.reference-check { display:flex; align-items:flex-start; gap:18px; border-top:1px solid var(--border-subtle); padding:22px 0; cursor:pointer; }
+.reference-check input { flex:none; width:24px; height:24px; margin:3px 0 0; accent-color:var(--text-primary); }
+.reference-check > span { display:block; }
+.reference-check strong { display:block; margin-bottom:7px; }
+.reference-check span span { display:block; color:var(--text-secondary); }
+.reference-check:focus-within { outline:2px solid var(--focus-ring); outline-offset:5px; }
+.design-status-item { padding:24px 0; border-top:1px solid var(--border-subtle); }
+.design-status-item h3 { margin:0 0 14px; }
+.design-status-item .eyebrow { margin-bottom:14px; }
+.design-status-item > p:not(.eyebrow) { color:var(--text-secondary); }

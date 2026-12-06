@@ -1,0 +1,20 @@
+/* Semantic roles for ADB. Legacy ink/paper aliases are page-specific. */
+:root {
+  --text-primary:#eeede7;
+  --text-secondary:#b3b2aa;
+  --surface:#101010;
+  --surface-raised:#1b1b18;
+  --surface-hover:#24241f;
+  --border-subtle:#45453f;
+  --border-control:#77786d;
+  --focus-ring:var(--text-primary);
+  --space-field:20px;
+  --space-section:80px;
+  --page-inline:5vw;
+  --content-max:1800px;
+  --reading-max:550px;
+}
+body.page-home { --text-secondary:#bbbcb5; --border-subtle:#555; }
+body.page-roads { --text-primary:#edece7; --text-secondary:#96958f; --border-subtle:#34332e; }
+@media(max-width:800px) { :root { --space-section:55px; --page-inline:6vw; } }
+@media(min-width:1800px) { :root { --page-inline:90px; } }

@@ -4,7 +4,13 @@
   "scripts": {
     "og:templates": "python3 scripts/build-og.py",
     "og:render": "npm run og:templates && node scripts/render-og.mjs",
-    "check": "python3 scripts/check-products.py"
+    "check": "python3 scripts/check-products.py",
+    "design:install": "npm install --prefix design",
+    "design:dev": "npm --prefix design run dev",
+    "design:build": "npm --prefix design run build && node scripts/check-design.mjs",
+    "fonts:install": "node scripts/install-fonts.mjs",
+    "design:check": "node scripts/check-design.mjs",
+    "check:leave": "node --test scripts/leave.test.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

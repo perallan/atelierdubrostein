@@ -125,6 +125,9 @@ def head(slug, title, description, image, graph):
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{asset_url('fonts/ibm-plex-sans.css')}">
+  <link rel="stylesheet" href="{asset_url('typography.css')}">
+  <link rel="stylesheet" href="{asset_url('tokens.css')}">
   <link rel="stylesheet" href="{asset_url('products/products.css')}">
   <link rel="stylesheet" href="{asset_url('interactions.css')}">
   <link rel="stylesheet" href="{asset_url('navigation.css')}">

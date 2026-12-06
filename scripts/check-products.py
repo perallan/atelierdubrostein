@@ -76,7 +76,7 @@ for slug in ('products', 'jersey-01', 'bib-01'):
     assert page.meta['og:url'] == 'https://atelierdubrostein.no/' + slug + '/', slug
     assert 'G-H5M2D723YM' in source and 'googletagmanager.com/gtag/js' in source, slug
     assert "location.hostname === 'atelierdubrostein.no'" in source, 'Local analytics isolation'
-    assert 'fonts.googleapis.com' not in source and 'fonts.gstatic.com' not in source, 'No new font requests'
+    assert 'fonts.googleapis.com' not in source and 'fonts.gstatic.com' not in source, 'No third-party body font requests'
     assert page.meta['description'] and page.meta['twitter:card'] == 'summary_large_image', slug
     for link in page.links + page.images:
         parsed = urlsplit(link)
@@ -105,4 +105,15 @@ assert 'comment' not in tracking and 'request_id' not in tracking
 print('OK feedback: free text and request ID excluded from GA payload')
 css = (ROOT / 'products/products.css').read_text()
 assert '@import' not in css and '@font-face' not in css and 'fonts.googleapis.com' not in css
-print('OK fonts: product pages use the existing system font stacks')
+assert 'var(--font-body)' in css
+assert "'IBM Plex Sans'" in (ROOT / 'typography.css').read_text()
+for slug in ('products', 'jersey-01', 'bib-01'):
+    assert '/fonts/ibm-plex-sans.css' in (ROOT / slug / 'index.html').read_text()
+    assert '/tokens.css' in (ROOT / slug / 'index.html').read_text()
+manifest = ROOT / 'fonts/manifest.json'
+if manifest.exists():
+    for font in json.loads(manifest.read_text())['files']:
+        assert (ROOT / 'fonts' / font['filename']).read_bytes()[:4] == b'wOF2'
+    print('OK fonts: IBM Plex Sans selected, local WOFF2 files present')
+else:
+    print('PENDING fonts: IBM Plex Sans selected; run npm run fonts:install to fetch local WOFF2 files')

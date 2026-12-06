@@ -1,0 +1,3 @@
+/* Shared body typography. The wordmark and display headings have their own stacks. */
+:root { --font-body:'IBM Plex Sans',Arial,Helvetica,sans-serif; }
+body:is(.page-home,.page-roads,.page-products) :is(button,input,select,textarea) { font-family:var(--font-body); }

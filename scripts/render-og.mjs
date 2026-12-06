@@ -13,7 +13,7 @@ const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const cards = JSON.parse(await readFile(resolve(root, 'og/templates/cards.json'), 'utf8'));
 const output = resolve(root, 'og/images');
 await mkdir(output, { recursive:true });
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.jpg':'image/jpeg', '.webp':'image/webp', '.png':'image/png', '.svg':'image/svg+xml' };
+const mime = { '.woff2':'font/woff2', '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.jpg':'image/jpeg', '.webp':'image/webp', '.png':'image/png', '.svg':'image/svg+xml' };
 const server = createServer(async (req, res) => {
   try {
     let path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname);
@@ -36,6 +36,8 @@ try {
   for (const card of cards) {
     await page.goto(`${origin}/og/templates/${card.id}.html`, { waitUntil:'networkidle' });
     const layout = await page.evaluate(async () => {
+      const bodyFont = await document.fonts.load('400 22px "IBM Plex Sans"', 'ÆØÅ æøå');
+      if (!bodyFont.length) throw new Error('IBM Plex Sans is missing. Run npm run fonts:install before OG rendering.');
       await document.fonts.ready;
       await Promise.all([...document.images].map(image => image.decode()));
       return { width:document.documentElement.scrollWidth, height:document.documentElement.scrollHeight,
