@@ -4,6 +4,8 @@ These are website previews, not approved production or care-label artwork.
 Uses only the same Arial/Helvetica system font stack as the product pages.
 """
 from pathlib import Path
+from html import escape
+from product_data import TECH, ORIGIN_LABEL, CARE_LABEL_LINES
 
 
 def hangtags_svg():
@@ -32,40 +34,40 @@ def hangtags_svg():
 
 
 def care_label_svg(product):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720" width="480" height="720" role="img" aria-labelledby="title desc">
+    slug = 'jersey-01' if product == 'Jersey 01' else 'bib-01'
+    panel_text = ''.join(
+        f'<text x="240" y="{280 + i * 46}" font-size="10" letter-spacing="1">{escape(panel)}</text>'
+        f'<text x="240" y="{300 + i * 46}" font-size="14">{escape(composition)}</text>'
+        for i, (panel, composition) in enumerate(TECH[slug]['label_lines'])
+    )
+    care_text = ''.join(f'<text x="240" y="{510 + i * 23}" font-size="12">{escape(line)}</text>' for i, line in enumerate(CARE_LABEL_LINES))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 840" width="480" height="840" role="img" aria-labelledby="title desc">
   <title id="title">Atelier du Brostein — vaskelapp, {product}</title>
-  <desc id="desc">Transparent designskisse med sort typografi og tegnede vaskesymboler. Materialer, størrelse og vaskeanvisninger bekreftes av produsenten før produksjon.</desc>
-  <rect x="12" y="12" width="456" height="696" rx="10" fill="none" stroke="#a5a49a" stroke-width="1"/>
+  <desc id="desc">Transparent designskisse med panelsammensetning og skriftlige vaskeråd fra produsentens tekniske ark 7. desember 2026. Symbolutkast for maks 30 grader, ingen bleking, ingen tørketrommel, hengetørking, ingen stryking og skal ikke renses. Størrelsesmerking er ikke fastsatt. Produksjonsland Kina er bekreftet av ADB. Ikke godkjent for produksjon.</desc>
+  <rect x="12" y="12" width="456" height="816" rx="10" fill="none" stroke="#a5a49a" stroke-width="1"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#101010" text-anchor="middle">
     <text x="240" y="79" font-size="25" letter-spacing=".4">ATELIER DU</text>
     <text x="240" y="112" font-size="25" letter-spacing="2">BROSTEIN</text>
-    <path d="M48 151H432M48 247H432M48 550H432" fill="none" stroke="#a5a49a" stroke-width="1"/>
+    <path d="M48 151H432M48 247H432M48 416H432M48 686H432" fill="none" stroke="#a5a49a" stroke-width="1"/>
     <text x="240" y="201" font-size="26" font-weight="700" letter-spacing="2">{product.upper()}</text>
-    <text x="240" y="226" font-size="10" letter-spacing="1.4" fill="#62635a">STØRRELSESMERKING FASTSETTES</text>
-    <text x="240" y="298" font-size="16" font-weight="700" letter-spacing="1.1">FIBERSAMMENSETNING</text>
-    <text x="240" y="323" font-size="13" fill="#62635a">Bekreftes av produsenten</text>
-    <text x="240" y="485" font-size="10" letter-spacing="1.2" fill="#62635a">FORELØPIGE VASKESYMBOLER</text>
-    <text x="240" y="507" font-size="12" fill="#62635a">Ikke en endelig vaskeanvisning</text>
-    <text x="240" y="601" font-size="20">Made in China</text>
-    <text x="240" y="654" font-size="16" letter-spacing=".7">atelierdubrostein.no</text>
+    <text x="240" y="226" font-size="10" letter-spacing="1.4" fill="#505149">STØRRELSESMERKING FASTSETTES</text>
+    {panel_text}
+    {care_text}
+    <text x="240" y="720" font-size="20">{ORIGIN_LABEL}</text>
+    <text x="240" y="752" font-size="11" fill="#505149">Foreløpig utforming – oppdateres fortløpende</text>
+    <text x="240" y="782" font-size="11" fill="#505149">Designutkast – ikke godkjent for produksjon</text>
+    <text x="240" y="810" font-size="16" letter-spacing=".7">atelierdubrostein.no</text>
   </g>
-  <!-- Symbol studies only. No washing temperature is asserted before confirmation. -->
-  <g fill="none" stroke="#101010" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
-    <g transform="translate(55 382)">
-      <path d="M0 3L8 54H53L61 3M4 14Q12 7 20 14T36 14T53 14"/>
-      <path d="M24 34H37" stroke="#77786d"/>
+  <g fill="none" stroke="#101010" stroke-width="2.5" stroke-linejoin="miter">
+    <g transform="translate(35 435)" aria-label="Maks 30 grader, normalt program">
+      <path d="M0 0L7 40H45L52 0M3 10Q9 5 15 10T27 10T39 10T49 10"/>
+      <text x="26" y="31" fill="#101010" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19">30</text>
     </g>
-    <g transform="translate(155 382)">
-      <path d="M0 54L30 1L60 54ZM-2 0L62 58M-2 58L62 0"/>
-    </g>
-    <g transform="translate(263 382)">
-      <rect x="2" y="2" width="52" height="52"/>
-      <circle cx="28" cy="28" r="20"/>
-      <path d="M-2 -2L58 58M-2 58L58 -2"/>
-    </g>
-    <g transform="translate(364 382)">
-      <path d="M0 44L10 20H42Q52 20 56 44ZM10 20V8H36M-2 0L60 58M-2 58L60 0"/>
-    </g>
+    <g transform="translate(105 435)" aria-label="Ingen bleking"><path d="M0 40L24 0L48 40ZM-2 -2L50 42M-2 42L50 -2"/></g>
+    <g transform="translate(175 435)" aria-label="Ingen tørketrommel"><rect width="42" height="42"/><circle cx="21" cy="21" r="16"/><path d="M-3 -3L45 45M-3 45L45 -3"/></g>
+    <g transform="translate(245 435)" aria-label="Hengetørking"><rect width="42" height="42"/><path d="M21 0V42"/></g>
+    <g transform="translate(315 435)" aria-label="Ingen stryking"><path d="M0 38L9 18H36Q43 18 48 38ZM9 18V5H31M-3 -3L51 45M-3 45L51 -3"/></g>
+    <g transform="translate(385 435)" aria-label="Skal ikke renses"><circle cx="21" cy="21" r="21"/><path d="M-3 -3L45 45M-3 45L45 -3"/></g>
   </g>
 </svg>
 '''

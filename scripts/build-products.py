@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from label_artwork import build_artwork
 from social_images import rendered_image
+from product_data import TECH, TECH_SOURCE, CARE_STEPS, CARE_PENDING, CARE_ANSWER, ORIGIN_NAME
 
 ROOT = Path(__file__).resolve().parents[1]
 build_artwork(ROOT / 'products/assets')
@@ -26,7 +27,7 @@ PRODUCTS = [
             ('jersey-hem', 'Trøyas innside med paneler, sømmer og gripebånd i nederkant.', 'På innsiden / Paneler, sømmer og nederkant.'),
             ('jersey-front', 'Hele trøyas front på utstillingsdukke.', 'Front / Mørk trøye. Diskret identitet.'),
         ],
-        'specs': [('Plagg', 'Kortermet sykkeltrøye'), ('Kolleksjon', 'Collection 01'), ('Farge', 'Brostein Charcoal'), ('Detaljer på prøven', 'Gjennomgående glidelås, baklommer og grep i ermer og nederkant'), ('Materialer per panel', 'Dokumentasjon innhentes fra produsenten'), ('Endelige størrelser', 'Under arbeid – egen ADB-størrelsesguide kommer')],
+        'specs': [('Plagg', 'Kortermet sykkeltrøye'), ('Kolleksjon', 'Collection 01'), ('Farge', 'Brostein Charcoal'), ('Produksjonsland', ORIGIN_NAME), ('Detaljer på prøven', 'Gjennomgående glidelås, baklommer og grep i ermer og nederkant'), ('Glidelås', 'YKK'), ('Baklommer', 'Tre forsterkede baklommer'), ('Materialer per panel', 'Se materialoversikten nedenfor'), ('Endelige størrelser', 'Under arbeid – egen ADB-størrelsesguide kommer')],
         'test_note': 'Første erfaring fra Per Allan: Trøya holdt seg på plass under den første sykkeltesten. Videre testing skal si mer om passform og komfort over tid.',
         'specific_faq': ('Hvordan sitter trøya?', 'Prøven har en kroppsnær passform. Vi tester den på flere ryttere før vi fastsetter størrelsesguiden. Bilder av plagget i bruk og mål på testerne kommer etter hvert.'),
     },
@@ -38,13 +39,13 @@ PRODUCTS = [
         'gallery': [
             ('bib-straps', 'Brede seler og et perforert ryggpanel på prøven.', 'Over skuldrene / Brede seler og perforert rygg.'),
             ('bib-grip', 'Benavslutningen brettet utover for å vise innsiden av gripebåndet.', 'Benavslutning / Et bredt gripebånd på innsiden.'),
-            ('bib-pad', 'Biben vrengt for å vise padens form og ulike soner.', 'Paden / Modell og tekniske data bekreftes av produsenten.'),
+            ('bib-pad', 'Biben vrengt for å vise padens form og ulike soner.', 'Paden / Elastic Interface Paris HP, oppgitt av produsenten.'),
             ('bib-logo', 'Nærbilde av Atelier du Brostein-teksten på bibens lår.', 'Identitet / En diskret signatur.'),
             ('bib-front', 'Bib 01 sett forfra og fra siden på utstillingsdukke.', 'Helheten / Første prøveplagg.'),
         ],
-        'specs': [('Plagg', 'Kort sykkelbukse med seler'), ('Kolleksjon', 'Collection 01'), ('Farge', 'Brostein Charcoal'), ('Detaljer på prøven', 'Brede seler, perforert ryggpanel og brede gripebånd ved lårene'), ('Pad', 'Elastic Interface – nøyaktig modell og spesifikasjon bekreftes'), ('Materialer og størrelser', 'Dokumentasjon og egen ADB-størrelsesguide kommer')],
+        'specs': [('Plagg', 'Kort sykkelbukse med seler'), ('Kolleksjon', 'Collection 01'), ('Farge', 'Brostein Charcoal'), ('Produksjonsland', ORIGIN_NAME), ('Detaljer på prøven', 'Brede seler, perforert ryggpanel og brede gripebånd ved lårene'), ('Pad', 'Elastic Interface Paris HP, oppgitt i produsentens tekniske ark'), ('Benavslutning', 'Sømløst gripebånd, oppgitt av produsenten'), ('Materialer per panel', 'Se materialoversikten nedenfor'), ('Endelige størrelser', 'Under arbeid – egen ADB-størrelsesguide kommer')],
         'test_note': 'Første erfaring fra Per Allan: Paden opplevdes svært komfortabel under den første sykkeltesten. Komfort på lengre turer og selene testes videre.',
-        'specific_faq': ('Hvilken pad er det i biben?', 'Prøven har en pad fra Elastic Interface. Vi innhenter bekreftelse på nøyaktig modell, oppbygning og tekniske data før vi publiserer detaljer eller anbefalt turlengde.'),
+        'specific_faq': ('Hvilken pad er det i biben?', 'Produsentens tekniske ark oppgir Elastic Interface Paris HP i prøven. Versjon, skumtetthet, tykkelse og dokumentert turlengde er ikke avklart. Vi publiserer ikke et bestemt antall timer uten dokumentasjon.'),
     },
 ]
 
@@ -70,14 +71,25 @@ def text_link(href, label, direction='down', extra_class=''):
 def document_preview(filename, alt, caption, image_id, width, height):
     if not (ROOT / 'products/assets' / filename).exists():
         return ''
-    source = '/products/assets/' + filename
+    source = asset_url('products/assets/' + filename)
     return f'<figure class="document-preview"><button class="photo-button" type="button" data-photo="{source}" data-photo-theme="paper" data-image-id="{image_id}" aria-label="Forstørr: {esc(alt)}"><img src="{source}" alt="{esc(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async"></button><figcaption>{esc(caption)}</figcaption></figure>'
 
 
 def documentation(product):
-    care = document_preview(f'adb-care-label-{product["slug"]}.svg', f'Foreløpig vaskelappdesign for {product["name"]}. Materialer, størrelsesmerking og vaskesymboler er ikke bekreftet.', f'{product["name"]} / Foreløpig utforming – oppdateres fortløpende.', 'care-label-draft', 480, 720)
+    care = document_preview(f'adb-care-label-{product["slug"]}.svg', f'Foreløpig vaskelappdesign for {product["name"]} med panelsammensetning fra produsenten. Størrelsesmerking er ikke fastsatt.', f'{product["name"]} / Foreløpig utforming – oppdateres fortløpende.', 'care-label-draft', 480, 840)
     hangtag = document_preview('adb-hangtags-draft.svg', 'Designskisse av forsiden og baksiden på den svarte hangtagen for Collection 01.', 'Collection 01 / Forside og bakside / Foreløpig utforming.', 'hangtag-draft', 800, 620)
-    return f'''<section class="section light" id="dokumentasjon" aria-labelledby="docs-title"><div class="section-head"><div><p class="eyebrow">03 / Materialer, vask &amp; merking</p><h2 id="docs-title">Også det med liten skrift.</h2></div><p>Fra merket i nakken til lappen som følger med. Vi utvikler vår egen merking for Collection 01, og viser arbeidet underveis.</p></div><div class="document-grid"><article class="document"><span class="status">01 / På innsiden</span><h3>Vaskelappen</h3>{care}<p>Designskisse for {product["name"]}. Materialopplysninger, størrelsesmerking og vaskeanvisninger bekreftes av produsenten før lappen ferdigstilles.</p></article><article class="document"><span class="status">02 / Førsteinntrykket</span><h3>Hangtagen</h3>{hangtag}<p>Atelieret på forsiden. Produkt, størrelse og nettadresse på baksiden. Her vist med L som eksempel på størrelsesmerking.</p></article></div><div class="document-footnote"><p>Foreløpig utforming – oppdateres fortløpende. Skissene er ikke produserte eller godkjente produksjonsfiler.</p><p>Full materialoversikt per panel og tekniske data kommer når spesifikasjonsarkene fra produsenten er bekreftet.</p></div></section>'''
+    return f'''<section class="section light" id="dokumentasjon" aria-labelledby="docs-title"><div class="section-head"><div><p class="eyebrow">03 / Materialer, vask &amp; merking</p><h2 id="docs-title">Også det med liten skrift.</h2></div><p>Fra merket i nakken til lappen som følger med. Vi utvikler vår egen merking for Collection 01, og viser arbeidet underveis.</p></div><div class="document-grid"><article class="document"><span class="status">01 / På innsiden</span><h3>Vaskelappen</h3>{care}<p>Designskisse for {product["name"]} med panelsammensetning og skriftlige vaskeråd fra produsentens tekniske ark. Vaskerådene er oppdatert etter produsentens svar. Størrelsesmerking og endelig etikettutforming må ferdigstilles før produksjon.</p></article><article class="document"><span class="status">02 / Førsteinntrykket</span><h3>Hangtagen</h3>{hangtag}<p>Atelieret på forsiden. Produkt, størrelse og nettadresse på baksiden. Her vist med L som eksempel på størrelsesmerking.</p></article></div><div class="document-footnote"><p>Foreløpig utforming – oppdateres fortløpende. Designutkast – ikke godkjent for produksjon. Opplysningene om materialer, 30 °C vask og produksjonsland er avklart; selve merkingen er ikke ferdigstilt.</p><p>Paneldata er hentet fra produsentens tekniske ark av 7. desember 2026. Maks 30 °C, vaskepose, ingen bleking, tørketrommel eller stryking; heng til lufttørking. Skal ikke renses.</p></div></section>'''
+
+
+def technical_details(product):
+    panels = ''.join(f'<div><dt>{esc(panel)}</dt><dd>{esc(fabric)} · {esc(composition)} · {weight} g/m²</dd></div>' for panel, fabric, composition, weight in TECH[product['slug']]['panels'])
+    steps = ''.join(f'<li>{esc(step)}</li>' for step in CARE_STEPS)
+    return f'<h3>Materialer per panel</h3><dl class="specs">{panels}</dl><p class="small">{esc(TECH_SOURCE)} Stoffvektene gjelder stoffet, ikke hele plagget. Separate gripebånd er ikke spesifisert.</p><h3>Vask og stell</h3><ul>{steps}</ul><p class="small">{esc(CARE_PENDING)}</p>'
+
+
+def technical_markdown(product):
+    panels = '\n'.join(f'- {panel}: {fabric}; {composition}; {weight} g/m².' for panel, fabric, composition, weight in TECH[product['slug']]['panels'])
+    return '\n\n## Materialer per panel\n\n' + panels + '\n\n' + TECH_SOURCE + ' Stoffvektene gjelder stoffet, ikke hele plagget. Separate gripebånd er ikke spesifisert.\n\n## Vaskeråd fra produsenten\n\n' + '\n'.join('- ' + step for step in CARE_STEPS) + '\n\n' + CARE_PENDING
 
 
 @lru_cache(maxsize=None)
@@ -217,7 +229,7 @@ for p in PRODUCTS:
         ('Hva vil det koste?', 'Prisen kommer senere. Når vi spør om kjøpsinteresse nå, gjelder det med forbehold om pris og passform.'),
         ('Hvordan velger jeg størrelse?', 'En egen ADB-størrelsesguide er under arbeid. Oppgi gjerne størrelsen du vanligvis bruker i sykkeltøy i skjemaet. Dette er ikke et bindende størrelsesvalg.'),
         p['specific_faq'],
-        ('Hvordan skal plagget vaskes?', 'Vi innhenter bekreftede vaskeanvisninger fra produsenten. Vaskelappene er foreløpig designskisser; endelige råd og merking publiseres når de er avklart.'),
+        ('Hvordan skal plagget vaskes?', CARE_ANSWER),
         ('Viser bildene det ferdige produktet?', 'Bildene viser de første prøveplaggene fotografert hos produsenten. Merking og enkelte detaljer kan bli justert før produksjon. Bilder fra bruk kommer etter hvert.'),
         ('Er tilbakemeldingen anonym?', 'Du trenger ikke oppgi navn, e-post eller logge inn. Vi lagrer ikke IP-adresse med svaret. Unngå personlige opplysninger i kommentaren. Nettstedet bruker Google Analytics, men friteksten sendes ikke til analyseverktøyet.'),
     ]
@@ -225,7 +237,7 @@ for p in PRODUCTS:
     graph = [org,
         {'@type': 'Brand', '@id': BASE + '/#brand', 'name': 'Atelier du Brostein'},
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': name + ' – ' + p['category'], 'inLanguage': 'nb-NO', 'mainEntity': {'@id': url + '#product'}, 'hasPart': {'@id': url + '#faq'}, 'breadcrumb': {'@id': url + '#breadcrumbs'}},
-        {'@type': 'Product', '@id': url + '#product', 'name': name, 'url': url, 'description': p['description'], 'category': p['category'], 'color': 'Brostein Charcoal', 'brand': {'@id': BASE + '/#brand'}, 'image': [f'{BASE}/products/assets/{p["hero"]}-1440.jpg']},
+        {'@type': 'Product', '@id': url + '#product', 'name': name, 'url': url, 'description': p['description'], 'category': p['category'], 'color': 'Brostein Charcoal', 'countryOfOrigin': {'@type': 'Country', 'name': ORIGIN_NAME}, 'brand': {'@id': BASE + '/#brand'}, 'image': [f'{BASE}/products/assets/{p["hero"]}-1440.jpg']},
         {'@type': 'BreadcrumbList', '@id': url + '#breadcrumbs', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Collection 01', 'item': BASE + '/products/'},
             {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url}]},
@@ -240,7 +252,7 @@ for p in PRODUCTS:
     content += f'''<body class="page-products" data-product="{slug}">{header(slug)}
 <main id="main"><section class="hero" aria-labelledby="product-name"><div class="intro"><p class="eyebrow"><a href="/products/">Collection 01</a> / {p['category']}</p><h1 id="product-name">{name.split()[0]}<span>01.</span></h1><p class="lead">{p['headline']}</p><p class="intro-copy">{p['description']}</p><div class="actions"><a class="button" href="#interesse" data-track="product_interest_click" id="hero-interest">Si hva du synes</a>{text_link("#detaljer", "Se detaljene")}</div><p class="small">Pris kommer senere / Under utvikling</p></div><figure class="hero-figure">{photo(p['hero'], p['hero_alt'], True)}<figcaption>Prøveplagg / Produsentens bilde / Endelige detaljer kan avvike</figcaption></figure></section>
 <nav class="section-nav" aria-label="På denne siden"><a href="#detaljer">Detaljer</a><a href="#passform">Passform</a><a href="#dokumentasjon">Materialer &amp; vask</a><a href="#testnotater">Testnotater</a><a href="#faq">Spørsmål &amp; svar</a></nav>
-<section class="section" id="detaljer" aria-labelledby="details-title"><div class="section-head"><div><p class="eyebrow">01 / Detaljene</p><h2 id="details-title">Se litt nærmere.</h2></div><p>De første prøvene er her. Dette er detaljene vi jobber videre med. Trykk på bildene for å se dem større.</p></div><div class="gallery">{gallery}</div><dl class="specs" style="margin-top:40px">{specs}</dl><p class="note">Tekniske data kontrolleres mot dokumentasjon fra produsenten. Vi publiserer bekreftede opplysninger etter hvert.</p></section>
+<section class="section" id="detaljer" aria-labelledby="details-title"><div class="section-head"><div><p class="eyebrow">01 / Detaljene</p><h2 id="details-title">Se litt nærmere.</h2></div><p>De første prøvene er her. Dette er detaljene vi jobber videre med. Trykk på bildene for å se dem større.</p></div><div class="gallery">{gallery}</div><dl class="specs" style="margin-top:40px">{specs}</dl>{technical_details(p)}</section>
 <section class="section" id="passform" aria-labelledby="fit-title"><div class="section-head"><div><p class="eyebrow">02 / Passform &amp; størrelser</p><h2 id="fit-title">Riktig på kroppen.</h2></div><p>Størrelsen på lappen skal gi mening. Vi tester prøvene på flere ryttere og lager en egen størrelsesguide med tydelige mål.</p></div><details id="size-guide" data-track="size_guide_view"><summary>Størrelsesguide / Under arbeid</summary><p>Vi fastsetter ADB-størrelsene etter måling og testing. Fabrikkens størrelsesmerking er ikke den endelige ADB-guiden. Her kommer kroppsmål, plaggmål og forklaring på hvordan du måler.</p><p>Inntil da: Fortell oss gjerne hvilken størrelse du vanligvis bruker i sykkeltøy. Det hjelper oss å planlegge første bestilling.</p></details><p class="small" style="margin-top:22px">{text_link("#interesse", "Del størrelsen du vanligvis bruker")}</p></section>
 {documentation(p)}
 <section class="section" id="testnotater" aria-labelledby="test-title"><div class="field-note"><p class="eyebrow">04 / Fra sykkelen</p><h2 id="test-title">Ridden. Not staged.</h2><p>{p['test_note']}</p><p class="small">Per Allan / Grunnlegger av ADB / Førsteinntrykk fra prøveplagget, desember 2026.</p><p class="small">Bilder og flere erfaringer fra bruk kommer etter hvert. Allan og vennene hans tar med klærne på sykkeltur til Torrox fra 15. desember. Testnotater legges til når vi har dem.</p></div></section>
@@ -252,7 +264,8 @@ for p in PRODUCTS:
     (directory / 'index.html').write_text(content, encoding='utf-8')
     markdown = f'# {name}\n\nCollection 01 / Forhåndsvisning. Pris kommer senere.\n\n{p["description"]}\n\n'
     markdown += '## Produktopplysninger\n\n' + '\n'.join(f'- {k}: {v}' for k, v in p['specs'])
-    markdown += '\n\n## Passform og størrelser\n\nEgen ADB-størrelsesguide er under arbeid. Fabrikkstørrelser er ikke endelige ADB-størrelser.\n\n## Materialer, vask og merking\n\nForeløpig utforming – oppdateres fortløpende. Skissene er ikke produserte eller godkjente produksjonsfiler. Materialer, vask og størrelsesmerking bekreftes for hvert plagg. Hangtagen viser L kun som et eksempel.\n\n![Foreløpig vaskelappdesign](/products/assets/adb-care-label-' + p['slug'] + '.svg)\n\n![Foreløpig hangtag-design for Collection 01, forside og bakside](/products/assets/adb-hangtags-draft.svg)\n\n## Testnotater\n\n' + p['test_note'] + '\n\nPer Allan, grunnlegger av ADB. Førsteinntrykk, desember 2026. Flere erfaringer og bilder fra bruk kommer etter hvert.\n\n## Spørsmål og svar\n\n'
+    markdown += technical_markdown(p)
+    markdown += '\n\n## Passform og størrelser\n\nEgen ADB-størrelsesguide er under arbeid. Fabrikkstørrelser er ikke endelige ADB-størrelser.\n\n## Materialer, vask og merking\n\nForeløpig utforming – oppdateres fortløpende. Designutkast – ikke godkjent for produksjon. Opplysningene om materialer, 30 °C vask og produksjonsland er avklart; selve merkingen er ikke ferdigstilt. Paneldata og skriftlige vaskeråd kommer fra produsentens tekniske ark av 7. desember 2026. Vaskeråd er bekreftet i produsentens oppfølgingssvar 7. desember 2026. ADB-størrelsesmerking og endelig produksjonsetikett gjenstår. Produksjonsland: Kina. Hangtagen viser L kun som et eksempel.\n\n![Foreløpig vaskelappdesign](/products/assets/adb-care-label-' + p['slug'] + '.svg)\n\n![Foreløpig hangtag-design for Collection 01, forside og bakside](/products/assets/adb-hangtags-draft.svg)\n\n## Testnotater\n\n' + p['test_note'] + '\n\nPer Allan, grunnlegger av ADB. Førsteinntrykk, desember 2026. Flere erfaringer og bilder fra bruk kommer etter hvert.\n\n## Spørsmål og svar\n\n'
     markdown += '\n\n'.join(f'### {q}\n\n{a}' for q, a in faqs)
     markdown += f'\n\n## Din mening\n\nPå [produktsiden]({url}#interesse) kan du gi en kort tilbakemelding uten navn, e-post eller innlogging. Vanlig størrelse, passform, kjøpsinteresse, usikkerhet og kommentar er frivillig. Unngå personlige opplysninger i kommentaren.\n'
     (directory / 'index.md').write_text(markdown, encoding='utf-8')

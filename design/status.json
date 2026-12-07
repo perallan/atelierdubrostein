@@ -2,7 +2,7 @@
   "version": "v1",
   "stage": "Til gjennomgang",
   "reference": "/jersey-01/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "decisions": [
     {
       "area": "Visuell retning",
@@ -26,16 +26,37 @@
     },
     {
       "area": "Produktspesifikasjoner og merking",
-      "status": "Venter på leverandør",
-      "detail": "Materialer, vask og endelig størrelsesmerking må bekreftes før skisser blir produksjonsopplysninger."
+      "status": "Delvis dokumentert",
+      "detail": "Paneldata og Paris HP-pad er oppgitt av produsenten. Oppfølgingssvaret bekrefter maks 30 °C, normalt/skånsomt program, vaskepose, ingen bleking/tørketrommel/stryking og hengetørking. Endelig etikettgodkjenning og ADB-størrelser gjenstår."
     },
     {
       "area": "Designsystem i produksjon",
-      "status": "Utsatt",
-      "detail": "Planlagt URL er /design/. Et lokalt bygg eller et Git-commit bekrefter ikke FTP-publisering."
+      "status": "Publisert",
+      "detail": "Per Allan bekreftet FTP-publisering på /design/ 6. desember, korrekt favicon og delebilde samt rettet mobilbredde. Dette er ikke en full tilgjengelighetsrevisjon."
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-07",
+      "title": "Bekreftede vaskeråd fra Jab",
+      "items": [
+        "Oppdatert begge plagg, FAQ/JSON-LD, Markdown og SVG-skisser med oppfølgingssvaret om vask og stell.",
+        "Vaskesymbolutkast for maks 30 °C, ingen bleking, ingen tørketrommel, hengetørking og ingen stryking.",
+        "Per Allan har valgt «Skal ikke renses» med overkrysset sirkel for begge plagg. Produksjonsgodkjenning gjenstår.",
+        "Ny revisjon bygget lokalt; ikke bekreftet publisert."
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Leverandørdata og felles avskjed",
+      "items": [
+        "Oppdatert plaggdata, Markdown og SVG-skisser med panelvise materialer og skriftlige vaskeråd fra Jab. Per Allan avklarte vasketemperaturen til 30 °C.",
+        "Bib-prøven er oppgitt med Elastic Interface Paris HP. Tetthet, tykkelse og turlengde er fortsatt uavklart.",
+        "Fjernet ubekreftede vaskesymboler. Produksjonsland Kina er bekreftet av Per Allan og lagt inn i produktdata og etikettutkast.",
+        "Storybooks ytre dokument bruker nettstedets felles exit-effekt; preview-iframe og komponentdemoer er fortsatt isolerte.",
+        "Ny kode er klar for kontroll og opplasting; endringene er ikke bekreftet publisert."
+      ]
+    },
     {
       "date": "2026-12-06",
       "title": "Første v1-grunnlag",

@@ -60,3 +60,7 @@ The numbered foundation pages include 04 Logo og ikoner (existing wordmark, favi
 08 Semantiske tokens reads the real roles in `tokens.css`; product colors, field borders, section spacing and widths consume the first set without changing their established values. This is an incremental migration, not a claim that every page value is tokenized. Upload `tokens.css` before the updated product styles and HTML.
 
 04 Arbeidsmåte contains a new-page recipe, responsibility map, the Jersey 01 reference checklist and status/change records. `design/status.json` is the source of truth for release stage and decisions. v1 is **Til gjennomgang**; a complete browser/accessibility audit and production design-system deployment remain unverified. Checklist boxes are temporary UI notes, not persisted QA results.
+
+The outer Storybook manager imports the shared site exit CSS and JavaScript (approved 7 December 2026). Preview iframes have no automatic navigation or exit listeners. Test the manager with `?path=/docs/start--docs&leave=preview`, a real external bookmark, and Back; the motion story remains an isolated CSS demo.
+
+Supplier sample data received on 7 December are recorded in `scripts/product_data.py` and `docs/supplier-tech-pack-2026-12-07.md`. Label examples now show panel composition and written care guidance, while final symbols and ADB sizing remain pending.

@@ -29,6 +29,10 @@ for(const page of ['index.html','iframe.html']) {
     assert((await stat(file)).isFile(),`Missing built asset ${attribute}`);
   }
 }
+const managerSource=await read('design/.storybook/manager.js');
+assert(managerSource.includes("import '../../leave.js'"));
+assert(managerSource.includes("import '../../leave.css'"));
+assert(!(await read('design/.storybook/preview.js')).includes("import '../../leave.js'"),'Exit listeners belong in the manager only');
 const managerHTML=await readFile(resolve(output,'index.html'),'utf8');
 assert(managerHTML.includes('<title>Et felles formspråk — ADB Design</title>'));
 const faviconName=managerHTML.match(/href="\.\/(favicon-adb-[a-f0-9]{12}\.svg)"/)?.[1];

@@ -36,16 +36,16 @@ export const Produktfoto = {
 export const Merking = {
   name:'SVG-skisser og forstørring',
   render:()=> {
-    const frame=specimen('<p class="eyebrow">Vaskelapp og hangtag / Dokumentasjon under arbeid</p><h2>Også det med<br>liten skrift.</h2><p>Skisser presenteres som vektorgrafikk på en rolig papirflate. De har transparent bakgrunn og skalerer uten at vi lager skjermbilder av dem.</p><div class="media-paper"><div class="media-label-grid"></div><p class="media-draft-note">Foreløpig utforming – oppdateres fortløpende. Dette er designskisser, ikke produserte eller godkjente produksjonsfiler. L på hangtagen er et eksempel.</p></div><h3>Det vi vet, og det vi venter på</h3><p>Fibersammensetning, vaskeanvisninger, pad-spesifikasjon og størrelsesmerking må bekreftes per plagg før de vises som fakta. En Jersey 01-vaskelapp skal ikke brukes som dokumentasjon på Bib 01.</p><p class="small">Klikk skissene for en lokal forstørringsdemo med nettstedets dialogstiler. Demoen sender ingen bildehendelser til GA.</p>');
+    const frame=specimen('<p class="eyebrow">Vaskelapp og hangtag / Dokumentasjon under arbeid</p><h2>Også det med<br>liten skrift.</h2><p>Skisser presenteres som vektorgrafikk på en rolig papirflate. De har transparent bakgrunn og skalerer uten at vi lager skjermbilder av dem.</p><div class="media-paper"><div class="media-label-grid"></div><p class="media-draft-note">Foreløpig utforming – oppdateres fortløpende. Dette er designskisser, ikke produserte eller godkjente produksjonsfiler. L på hangtagen er et eksempel.</p></div><h3>Det vi vet, og det vi venter på</h3><p>Produsentens tekniske ark av 7. desember 2026 gir panelvis fibersammensetning og enkelte skriftlige vaskeråd. Oppfølgingssvaret bekrefter maks 30 °C, normalt eller skånsomt program i vaskepose, ingen bleking, tørketrommel eller stryking samt hengetørking. Skissene viser disse symbolene. ADB har valgt «Skal ikke renses» med overkrysset sirkel. ADB-størrelser og produksjonsgodkjenning gjenstår. En Jersey 01-vaskelapp skal ikke brukes som dokumentasjon på Bib 01.</p><p class="small">Klikk skissene for en lokal forstørringsdemo med nettstedets dialogstiler. Demoen sender ingen bildehendelser til GA.</p>');
     const dialog=fragment('.lightbox');dialog.classList.add('lightbox--paper');
     dialog.querySelector('.close').textContent='Lukk';
     const dialogImage=dialog.querySelector('img');
     const dialogCaption=dialog.querySelector('[data-lightbox-caption]');
-    for(const [url,alt,caption] of [[careLabel,'Foreløpig vaskelapp for Jersey 01','Jersey 01 / Vaskelapp / Ubekreftede produksjonsopplysninger'],[hangtags,'Forside og bakside av den foreløpige hangtagen','Collection 01 / Hangtag / Designskisse']]) {
+    for(const [url,alt,caption] of [[careLabel,'Foreløpig vaskelapp for Jersey 01','Jersey 01 / Paneldata fra produsenten / Foreløpig utforming'],[hangtags,'Forside og bakside av den foreløpige hangtagen','Collection 01 / Hangtag / Designskisse']]) {
       const figure=document.createElement('figure');figure.className='media-label-reference';
       const button=document.createElement('button');button.type='button';button.className='photo-button';button.setAttribute('aria-label',`Forstørr: ${alt}`);
       const image=document.createElement('img');image.src=url;image.alt=alt;image.loading='lazy';image.decoding='async';
-      image.width=url===careLabel?480:800;image.height=url===careLabel?720:620;
+      image.width=url===careLabel?480:800;image.height=url===careLabel?840:620;
       const text=document.createElement('figcaption');text.textContent=caption;
       button.append(image);figure.append(button,text);frame.querySelector('.media-label-grid').append(figure);
       button.addEventListener('click',()=>{dialogImage.src=url;dialogImage.alt=alt;dialogCaption.textContent=caption;dialog.showModal();});

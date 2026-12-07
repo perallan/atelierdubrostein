@@ -24,7 +24,7 @@ The product pages were soft-launched on **6 December 2026**, with a shared colle
 | Bib 01 | [bib-01/](https://atelierdubrostein.no/bib-01/) |
 | Roads / 001 | [roads/](https://atelierdubrostein.no/roads/) |
 
-The current product images are original factory photographs of the samples. Action photography is planned from Torrox, where Allan and friends will ride from 15 December. Care-label and hangtag artwork is presented as provisional SVG design sketches. Fibre composition, care instructions, pad details and size mappings must be confirmed with the supplier before being published as facts.
+The current product images are original factory photographs of the samples. Action photography is planned from Torrox, where Allan and friends will ride from 15 December. Care-label and hangtag artwork is presented as provisional SVG design sketches. The supplier tech pack received on 7 December confirms panel compositions, fabric weights, a YKK zipper and an Elastic Interface Paris HP pad. Jab’s follow-up confirms max 30 °C, normal/gentle washing in a laundry bag, no bleach/tumble drying/ironing, hanging air drying and hanging storage. ADB has chosen “Skal ikke renses” and the crossed-circle symbol, approved by Per Allan. Country of manufacture is China, confirmed by Per Allan. Pad technical ratings, final ADB sizing and production-label approval remain pending. Source notes are in [docs/supplier-tech-pack-2026-12-07.md](docs/supplier-tech-pack-2026-12-07.md); shared data for generated pages and labels are in `scripts/product_data.py`.
 
 ## Roads / 001
 
@@ -92,7 +92,7 @@ The build exports static files and runs `scripts/check-design.mjs`. It checks do
 
 `design/status.json` records v1 status and decisions. Jersey 01 is the reference page for integration review. Its checklist covers responsive layout, fonts, keyboard use, zoom, galleries, form states, reduced motion, browser departures and Back restoration. Checklist boxes are temporary notes, not persisted test evidence.
 
-The core visual direction has been approved during iteration. Static checks and targeted DOM/event checks pass; a complete manual browser/accessibility review is still pending. Contrast calculations do not certify full WCAG conformance. Storybook feedback and image demos do not send production submissions or analytics.
+The core visual direction has been approved during iteration. Static checks and targeted DOM/event checks pass; a complete manual browser/accessibility review is still pending. Contrast calculations do not certify full WCAG conformance. Storybook feedback and image demos do not send production submissions or analytics. The outer manager uses the shared site exit effect; preview iframes retain isolated demos without automatic navigation handlers.
 
 See [design/README.md](design/README.md) for the workbench and [AGENTS.md](AGENTS.md) for the project-wide rules.
 
@@ -119,6 +119,7 @@ This downloads licensed Latin and Latin-extended WOFF2 files, creates self-hoste
 | Fixed header and fragment-free in-page scrolling | `navigation.css`, `navigation.js` |
 | Site-exit effect | `leave.css`, `leave.js` |
 | Product copy, HTML, Markdown and JSON-LD generation | `scripts/build-products.py` |
+| Supplier panel data and written care advice | `scripts/product_data.py` |
 | Transparent vector label artwork | `scripts/label_artwork.py` |
 | OG artboards and PNG rendering | `scripts/build-og.py`, `og/og.css`, `scripts/render-og.mjs` |
 | Feedback API and database schema | `feedback/worker.mjs`, `feedback/migrations/` |

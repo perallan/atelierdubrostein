@@ -1,4 +1,7 @@
 import '../../fonts/ibm-plex-sans.css';
+import '../../typography.css';
+import '../../leave.css';
+import '../../leave.js';
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming/create';
 

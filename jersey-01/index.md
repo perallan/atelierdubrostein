@@ -9,9 +9,31 @@ En mørk, kortermet sykkeltrøye fra Collection 01. Diskret foran. Tydelig bak. 
 - Plagg: Kortermet sykkeltrøye
 - Kolleksjon: Collection 01
 - Farge: Brostein Charcoal
+- Produksjonsland: Kina
 - Detaljer på prøven: Gjennomgående glidelås, baklommer og grep i ermer og nederkant
-- Materialer per panel: Dokumentasjon innhentes fra produsenten
+- Glidelås: YKK
+- Baklommer: Tre forsterkede baklommer
+- Materialer per panel: Se materialoversikten nedenfor
 - Endelige størrelser: Under arbeid – egen ADB-størrelsesguide kommer
+
+## Materialer per panel
+
+- Front, krage og sidepaneler: Polyester dull polished Lycra; 79 % polyester / 21 % elastan; 175 g/m².
+- Rygg, ermer og lommer: MITI FULL MOON; 86 % polyester / 14 % elastan; 105 g/m².
+
+Produsentens tekniske ark, 7. desember 2026. Opplysningene gjelder prøvene; endringer før produksjon oppgis separat. Stoffvektene gjelder stoffet, ikke hele plagget. Separate gripebånd er ikke spesifisert.
+
+## Vaskeråd fra produsenten
+
+- Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose.
+- Ikke bløtlegg.
+- Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger.
+- Ikke bruk tørketrommel. Heng plagget til lufttørking.
+- Ikke stryk.
+- Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting.
+- Skal ikke renses. Bruk håndvask eller maskinvask.
+
+Endelig etikettutforming og ADB-størrelsesmerking gjenstår før produksjon.
 
 ## Passform og størrelser
 
@@ -19,7 +41,7 @@ Egen ADB-størrelsesguide er under arbeid. Fabrikkstørrelser er ikke endelige A
 
 ## Materialer, vask og merking
 
-Foreløpig utforming – oppdateres fortløpende. Skissene er ikke produserte eller godkjente produksjonsfiler. Materialer, vask og størrelsesmerking bekreftes for hvert plagg. Hangtagen viser L kun som et eksempel.
+Foreløpig utforming – oppdateres fortløpende. Designutkast – ikke godkjent for produksjon. Opplysningene om materialer, 30 °C vask og produksjonsland er avklart; selve merkingen er ikke ferdigstilt. Paneldata og skriftlige vaskeråd kommer fra produsentens tekniske ark av 7. desember 2026. Vaskeråd er bekreftet i produsentens oppfølgingssvar 7. desember 2026. ADB-størrelsesmerking og endelig produksjonsetikett gjenstår. Produksjonsland: Kina. Hangtagen viser L kun som et eksempel.
 
 ![Foreløpig vaskelappdesign](/products/assets/adb-care-label-jersey-01.svg)
 
@@ -51,7 +73,7 @@ Prøven har en kroppsnær passform. Vi tester den på flere ryttere før vi fast
 
 ### Hvordan skal plagget vaskes?
 
-Vi innhenter bekreftede vaskeanvisninger fra produsenten. Vaskelappene er foreløpig designskisser; endelige råd og merking publiseres når de er avklart.
+Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose. Ikke bløtlegg. Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger. Ikke bruk tørketrommel. Heng plagget til lufttørking. Ikke stryk. Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting. Skal ikke renses. Bruk håndvask eller maskinvask. Vaskelappen er fortsatt en designskisse, ikke en godkjent produksjonsfil.
 
 ### Viser bildene det ferdige produktet?
 

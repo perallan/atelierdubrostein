@@ -9,9 +9,32 @@ En mørk bibshorts fra Collection 01. Brede seler, et diskret uttrykk og oppmerk
 - Plagg: Kort sykkelbukse med seler
 - Kolleksjon: Collection 01
 - Farge: Brostein Charcoal
+- Produksjonsland: Kina
 - Detaljer på prøven: Brede seler, perforert ryggpanel og brede gripebånd ved lårene
-- Pad: Elastic Interface – nøyaktig modell og spesifikasjon bekreftes
-- Materialer og størrelser: Dokumentasjon og egen ADB-størrelsesguide kommer
+- Pad: Elastic Interface Paris HP, oppgitt i produsentens tekniske ark
+- Benavslutning: Sømløst gripebånd, oppgitt av produsenten
+- Materialer per panel: Se materialoversikten nedenfor
+- Endelige størrelser: Under arbeid – egen ADB-størrelsesguide kommer
+
+## Materialer per panel
+
+- Hovedstoff: Carvico 408; 71 % polyamid / 29 % elastan; 195 g/m².
+- Ryggpanel ved selene: MITI TE; 80 % polyester / 20 % elastan; 240 g/m².
+- Seler: Carvico ELITE X STAMPA; 65 % polyamid / 35 % elastan; 190 g/m².
+
+Produsentens tekniske ark, 7. desember 2026. Opplysningene gjelder prøvene; endringer før produksjon oppgis separat. Stoffvektene gjelder stoffet, ikke hele plagget. Separate gripebånd er ikke spesifisert.
+
+## Vaskeråd fra produsenten
+
+- Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose.
+- Ikke bløtlegg.
+- Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger.
+- Ikke bruk tørketrommel. Heng plagget til lufttørking.
+- Ikke stryk.
+- Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting.
+- Skal ikke renses. Bruk håndvask eller maskinvask.
+
+Endelig etikettutforming og ADB-størrelsesmerking gjenstår før produksjon.
 
 ## Passform og størrelser
 
@@ -19,7 +42,7 @@ Egen ADB-størrelsesguide er under arbeid. Fabrikkstørrelser er ikke endelige A
 
 ## Materialer, vask og merking
 
-Foreløpig utforming – oppdateres fortløpende. Skissene er ikke produserte eller godkjente produksjonsfiler. Materialer, vask og størrelsesmerking bekreftes for hvert plagg. Hangtagen viser L kun som et eksempel.
+Foreløpig utforming – oppdateres fortløpende. Designutkast – ikke godkjent for produksjon. Opplysningene om materialer, 30 °C vask og produksjonsland er avklart; selve merkingen er ikke ferdigstilt. Paneldata og skriftlige vaskeråd kommer fra produsentens tekniske ark av 7. desember 2026. Vaskeråd er bekreftet i produsentens oppfølgingssvar 7. desember 2026. ADB-størrelsesmerking og endelig produksjonsetikett gjenstår. Produksjonsland: Kina. Hangtagen viser L kun som et eksempel.
 
 ![Foreløpig vaskelappdesign](/products/assets/adb-care-label-bib-01.svg)
 
@@ -47,11 +70,11 @@ En egen ADB-størrelsesguide er under arbeid. Oppgi gjerne størrelsen du vanlig
 
 ### Hvilken pad er det i biben?
 
-Prøven har en pad fra Elastic Interface. Vi innhenter bekreftelse på nøyaktig modell, oppbygning og tekniske data før vi publiserer detaljer eller anbefalt turlengde.
+Produsentens tekniske ark oppgir Elastic Interface Paris HP i prøven. Versjon, skumtetthet, tykkelse og dokumentert turlengde er ikke avklart. Vi publiserer ikke et bestemt antall timer uten dokumentasjon.
 
 ### Hvordan skal plagget vaskes?
 
-Vi innhenter bekreftede vaskeanvisninger fra produsenten. Vaskelappene er foreløpig designskisser; endelige råd og merking publiseres når de er avklart.
+Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose. Ikke bløtlegg. Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger. Ikke bruk tørketrommel. Heng plagget til lufttørking. Ikke stryk. Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting. Skal ikke renses. Bruk håndvask eller maskinvask. Vaskelappen er fortsatt en designskisse, ikke en godkjent produksjonsfil.
 
 ### Viser bildene det ferdige produktet?
 
