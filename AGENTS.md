@@ -113,7 +113,7 @@ python3 scripts/build-products.py
 python3 scripts/check-products.py
 ```
 
-For feedback handler changes, run `node --test feedback/worker.test.mjs`. Run `git diff --check` before finishing. Use the local preview (`node scripts/preview-products.mjs`) to review responsive layout and interaction where browser access is available. Report when visual inspection was unavailable; DOM checks do not establish visual correctness.
+For feedback handler changes, run `node --test feedback/worker.test.mjs`. For IndexNow changes, run `npm run check:indexnow`. Submit to IndexNow only after the FTP upload has finished and only for indexable sitemap URLs (`npm run indexnow -- --changed <ref>`, then `--send`). Keep the root key file `<key>.txt` uploaded and unchanged. Run `git diff --check` before finishing. Use the local preview (`node scripts/preview-products.mjs`) to review responsive layout and interaction where browser access is available. Report when visual inspection was unavailable; DOM checks do not establish visual correctness.
 
 ## Design workbench
 

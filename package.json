@@ -10,7 +10,9 @@
     "design:build": "npm --prefix design run build && node scripts/finalize-design.mjs && node scripts/check-design.mjs",
     "fonts:install": "node scripts/install-fonts.mjs",
     "design:check": "node scripts/check-design.mjs",
-    "check:leave": "node --test scripts/leave.test.mjs"
+    "check:leave": "node --test scripts/leave.test.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "check:indexnow": "node --test scripts/indexnow.test.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

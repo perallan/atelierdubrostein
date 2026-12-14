@@ -172,7 +172,15 @@ GitHub stores the source and generated outputs. The current publishing workflow 
 2. Upload changed images, SVGs, CSS and JavaScript first, keeping their repository-relative paths. For social previews, upload `og/images/` before HTML.
 3. Upload the updated HTML and matching Markdown, then `llms.txt`, `llms-full.txt` and `sitemap.xml` when they changed. Shared asset changes may affect several pages. Generated product pages use content-hashed `?v=` asset URLs; rebuild after changing referenced CSS or JavaScript.
 4. Upload the root `.htaccess` when server rules change. Ensure the FTP client shows hidden files.
-5. Check production pages, asset loading, redirects and form behavior. Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to refresh and inspect a changed share preview. Purge relevant Cloudflare cache entries if stale files persist; incognito does not bypass CDN caching.
+5. Notify IndexNow (Bing and other IndexNow engines) once the upload is finished. First a dry run, then `--send`. Use the commit that was live before the upload as the reference:
+
+   ```sh
+   npm run indexnow -- --changed <previous-live-commit>
+   npm run indexnow -- --changed <previous-live-commit> --send
+   ```
+
+   Only URLs in `sitemap.xml` are sent; the script refuses to send unless the live key file `/<key>.txt` matches the repository. `--all` submits every sitemap URL. Google does not use IndexNow; use URL Inspection in Search Console for Google.
+6. Check production pages, asset loading, redirects and form behavior. Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to refresh and inspect a changed share preview. Purge relevant Cloudflare cache entries if stale files persist; incognito does not bypass CDN caching.
 
 Do not upload `node_modules/`, build scripts, `feedback/`, local databases, Storybook source files or development OG templates/gallery. The design-system export is a separate upload when it is ready. The feedback Worker is deployed separately through Cloudflare; FTP does not update it. See the component documentation before changing its deployed code or schema.
 
