@@ -53,6 +53,8 @@ ROADS is editorial content, not a product catalogue.
 - [Homepage — Markdown](https://atelierdubrostein.no/index.md): Text-based counterpart of the homepage.
 - [ROADS / 001 — Four Days on the Stones](https://atelierdubrostein.no/roads/): English-language photographic journal documenting cycling in Belgium and Northern France.
 - [ROADS / 001 — Markdown](https://atelierdubrostein.no/roads/index.md): Text-based counterpart of the photographic journal, including captions and image references.
+- [Collection 01](https://atelierdubrostein.no/products/): Norwegian overview of Collection 01 — the first samples of Jersey 01 and Bib 01 and an invitation to give anonymous feedback. Not a shop; no price published.
+- [Collection 01 — Markdown](https://atelierdubrostein.no/products/index.md): Text-based counterpart of the Collection 01 overview.
 - [Jersey 01](https://atelierdubrostein.no/jersey-01/): Norwegian product page for the short-sleeved cycling jersey in Collection 01 — sample photos, per-panel materials, care, test notes and FAQ. Not for sale yet; no price published.
 - [Jersey 01 — Markdown](https://atelierdubrostein.no/jersey-01/index.md): Text-based counterpart of the Jersey 01 page.
 - [Bib 01](https://atelierdubrostein.no/bib-01/): Norwegian product page for the bib shorts in Collection 01 — sample photos, per-panel materials, pad, care, test notes and FAQ. Not for sale yet; no price published.

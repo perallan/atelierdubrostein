@@ -108,4 +108,4 @@ Kontrollert lokalt:
 - Siden scroller ikke horisontalt.
 - Hover og tastaturfokus er synlige.
 
-`/products/` har fortsatt `noindex, follow`. Lenkene videre til Jersey 01 og Bib 01 blir likevel fulgt. Hvis oversiktssiden også skal kunne vises i søk, må du endre `INDEXED` i `scripts/build-products.py`.
+Senere samme dag godkjente Per Allan at også `/products/` åpnes for indeksering. Alle tre sider har nå `index, follow` og står i `sitemap.xml`, `llms.txt` og `llms-full.txt`. Per Allan har kjørt Rich Results Test uten feil.

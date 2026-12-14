@@ -15,9 +15,10 @@ from product_data import ORIGIN_NAME
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Indexable pages only, in reading order. The Collection 01 overview is noindex.
+# Indexable pages only, in reading order.
 PAGES = [
     ('Forsiden / Homepage', '/', 'index.md', 'nb'),
+    ('Collection 01', '/products/', 'products/index.md', 'nb'),
     ('Jersey 01', '/jersey-01/', 'jersey-01/index.md', 'nb'),
     ('Bib 01', '/bib-01/', 'bib-01/index.md', 'nb'),
     ('ROADS / 001 — Four Days on the Stones', '/roads/', 'roads/index.md', 'en'),

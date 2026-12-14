@@ -74,7 +74,7 @@ for slug in ('products', 'jersey-01', 'bib-01'):
     page = Page()
     page.feed(source)
     assert page.h1s == 1, slug
-    indexed = slug in ('jersey-01', 'bib-01')  # approved 14 December 2026
+    indexed = slug in ('products', 'jersey-01', 'bib-01')  # approved 14 December 2026
     assert page.meta['robots'] == ('index, follow' if indexed else 'noindex, follow'), slug
     assert page.meta['og:url'] == 'https://atelierdubrostein.no/' + slug + '/', slug
     assert 'G-H5M2D723YM' in source and 'googletagmanager.com/gtag/js' in source, slug

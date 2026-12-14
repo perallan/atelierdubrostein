@@ -14,7 +14,7 @@ Atelier du Brostein (ADB) started as a joke. Then it became a project.
 
 Collection 01 starts with **Jersey 01** and **Bib 01**. The first samples are here; fit, comfort and practical details are being tested before the first small production order. Prices have not been announced. Socks and gloves are possible later additions.
 
-The product pages were soft-launched on **6 December 2026**, with a shared collection link posted on Facebook. On **14 December 2026** Jersey 01 and Bib 01 were opened for search (`index, follow`, listed in the sitemap, `llms.txt` and `llms-full.txt`), and the homepage gained links to Collection 01. The Collection 01 overview itself keeps `noindex, follow`; its links to the products are still followed. The indexed set is `INDEXED` in `scripts/build-products.py`.
+The product pages were soft-launched on **6 December 2026**, with a shared collection link posted on Facebook. On **14 December 2026** Collection 01, Jersey 01 and Bib 01 were opened for search (`index, follow`, listed in the sitemap, `llms.txt` and `llms-full.txt`), and the homepage gained links to Collection 01. The indexed set is `INDEXED` in `scripts/build-products.py`.
 
 | Page | URL |
 | --- | --- |

@@ -14,9 +14,8 @@ from site_entities import with_site_entities, BRAND_ID, ORGANIZATION_ID, WEBSITE
 ROOT = Path(__file__).resolve().parents[1]
 build_artwork(ROOT / 'products/assets')
 BASE = 'https://atelierdubrostein.no'
-# Per Allan approved indexing of the two product pages on 14 December 2026.
-# The Collection 01 overview stays noindex, follow until approved separately.
-INDEXED = {'jersey-01', 'bib-01'}
+# Per Allan approved indexing of Jersey 01, Bib 01 and the Collection 01 overview on 14 December 2026.
+INDEXED = {'products', 'jersey-01', 'bib-01'}
 PRODUCTS = [
     {
         'slug': 'jersey-01', 'name': 'Jersey 01', 'category': 'Sykkeltrøye',
