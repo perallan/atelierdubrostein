@@ -14,7 +14,7 @@ Atelier du Brostein (ADB) started as a joke. Then it became a project.
 
 Collection 01 starts with **Jersey 01** and **Bib 01**. The first samples are here; fit, comfort and practical details are being tested before the first small production order. Prices have not been announced. Socks and gloves are possible later additions.
 
-The product pages were soft-launched on **6 December 2026**, with a shared collection link posted on Facebook. They remain outside the homepage navigation, sitemap and `llms.txt`, with `noindex, follow`. Public access and social sharing are intentional; search indexing is a separate decision.
+The product pages were soft-launched on **6 December 2026**, with a shared collection link posted on Facebook. On **14 December 2026** Jersey 01 and Bib 01 were opened for search (`index, follow`, listed in the sitemap, `llms.txt` and `llms-full.txt`), and the homepage gained links to Collection 01. The Collection 01 overview itself keeps `noindex, follow`; its links to the products are still followed. The indexed set is `INDEXED` in `scripts/build-products.py`.
 
 | Page | URL |
 | --- | --- |
@@ -96,15 +96,15 @@ The core visual direction has been approved during iteration. Static checks and 
 
 See [design/README.md](design/README.md) for the workbench and [AGENTS.md](AGENTS.md) for the project-wide rules.
 
-## Body typography
+## Typography
 
-IBM Plex Sans is selected for body text, navigation, buttons and forms across the website and design workbench. Display headings and existing wordmarks retain their typography. The shared family is `--font-body` in `typography.css`. All five pages also load `tokens.css` for semantic roles. Upload it with updated styles and HTML.
+IBM Plex Sans is selected for body text, navigation, buttons and forms across the website and design workbench. Display headings and existing wordmarks retain their typography. The homepage wordmark's DM Sans and the Roads editorial italics in Instrument Serif are self-hosted alongside it; no page requests Google Fonts at runtime. The shared family is `--font-body` in `typography.css`. All five pages also load `tokens.css` for semantic roles. Upload it with updated styles and HTML.
 
 ```sh
 npm run fonts:install
 ```
 
-This downloads licensed Latin and Latin-extended WOFF2 files, creates self-hosted face rules, records checksums and refreshes HTML references. The selected WOFF2 files, license and checksum manifest are now present in `fonts/`. The command reinstalls them when needed and refreshes HTML asset references. Keep font files and the license together in Git and FTP uploads; a missing font must not be mistaken for a verified fallback-free rendering. Restart Storybook, review layout and font loading, then regenerate OG PNGs with `npm run og:render`. Upload fonts and changed styles before HTML. See [fonts/README.md](fonts/README.md).
+This downloads licensed Latin and Latin-extended WOFF2 files for all three families, creates one self-hosted stylesheet per family, records checksums and refreshes HTML references. The selected WOFF2 files, license and checksum manifest are now present in `fonts/`. The command reinstalls them when needed and refreshes HTML asset references. Keep font files and the license together in Git and FTP uploads; a missing font must not be mistaken for a verified fallback-free rendering. Restart Storybook, review layout and font loading, then regenerate OG PNGs with `npm run og:render`. Upload fonts and changed styles before HTML. See [fonts/README.md](fonts/README.md).
 
 ## Shared presentation
 
@@ -112,13 +112,15 @@ This downloads licensed Latin and Latin-extended WOFF2 files, creates self-hoste
 | --- | --- |
 | Home and Roads styles | `styles.css` |
 | Semantic colors and initial layout roles | `tokens.css` |
-| Self-hosted IBM Plex Sans and the shared family | `fonts/`, `typography.css` |
+| Self-hosted IBM Plex Sans, DM Sans and Instrument Serif; the shared body family | `fonts/`, `typography.css` |
 | Design-system decisions and release stage | `design/status.json` |
 | Product styles, gallery, feedback and events | `products/products.css`, `products/products.js` |
 | Shared hover, focus, underlines and directional arrows | `interactions.css`, `icons.svg` |
 | Fixed header and fragment-free in-page scrolling | `navigation.css`, `navigation.js` |
 | Site-exit effect | `leave.css`, `leave.js` |
 | Product copy, HTML, Markdown and JSON-LD generation | `scripts/build-products.py` |
+| Organization, Brand and WebSite JSON-LD shared by every page | `scripts/site_entities.py`, `scripts/apply-site-entities.py` |
+| Full-text file for language models | `scripts/build-llms-full.py` → `llms-full.txt` |
 | Supplier panel data and written care advice | `scripts/product_data.py` |
 | Transparent vector label artwork | `scripts/label_artwork.py` |
 | OG artboards and PNG rendering | `scripts/build-og.py`, `og/og.css`, `scripts/render-og.mjs` |
@@ -168,7 +170,7 @@ GitHub stores the source and generated outputs. The current publishing workflow 
 
 1. Regenerate affected product pages and, when artwork changes, render the OG images. Run the relevant checks and inspect the result locally.
 2. Upload changed images, SVGs, CSS and JavaScript first, keeping their repository-relative paths. For social previews, upload `og/images/` before HTML.
-3. Upload the updated HTML and matching Markdown. Shared asset changes may affect several pages. Generated product pages use content-hashed `?v=` asset URLs; rebuild after changing referenced CSS or JavaScript.
+3. Upload the updated HTML and matching Markdown, then `llms.txt`, `llms-full.txt` and `sitemap.xml` when they changed. Shared asset changes may affect several pages. Generated product pages use content-hashed `?v=` asset URLs; rebuild after changing referenced CSS or JavaScript.
 4. Upload the root `.htaccess` when server rules change. Ensure the FTP client shows hidden files.
 5. Check production pages, asset loading, redirects and form behavior. Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to refresh and inspect a changed share preview. Purge relevant Cloudflare cache entries if stale files persist; incognito does not bypass CDN caching.
 
@@ -176,9 +178,13 @@ Do not upload `node_modules/`, build scripts, `feedback/`, local databases, Stor
 
 ## Discoverability
 
-The site uses page-specific metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD, Google Search Console verification, Markdown counterparts and `llms.txt` for the indexed site content.
+The site uses page-specific metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD, Google Search Console verification, Markdown counterparts, `llms.txt` and `llms-full.txt` for the indexed site content.
 
-Collection and product markup describes the visible content without invented prices, availability or ratings. FAQ structured answers match the visible FAQs; do not promise Google FAQ rich results. The soft-launch pages retain `noindex` until an explicit indexing decision. Markdown counterparts are also excluded from indexing by `.htaccess`.
+The brand is described as one entity everywhere: `name` **ATELIER DU BROSTEIN**, `alternateName` **ADB** and *Atelier du Brostein*, with the same `@id` values on every page. The visible text introduces the short form as "Atelier du Brostein (ADB)". Change the shared entities in `scripts/site_entities.py`, rebuild the product pages and run `python3 scripts/apply-site-entities.py` for the homepage and Roads; `scripts/check-products.py` fails if they drift. Add a profile to `sameAs` only once it exists and belongs to ADB.
+
+`llms-full.txt` is generated from the Markdown counterparts by `python3 scripts/build-products.py`. When the visible homepage or Roads text changes, update its `.md` counterpart first.
+
+Collection and product markup describes the visible content without invented prices, availability or ratings, so Google will not offer product rich results. FAQ structured answers match the visible FAQs; do not promise Google FAQ rich results. Markdown counterparts are excluded from indexing by `.htaccess`. The audit behind these choices is in [docs/seo-merkevare-2026-12-14.md](docs/seo-merkevare-2026-12-14.md).
 
 **Fint tøy. Stygt vær.**
 
