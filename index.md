@@ -1,8 +1,8 @@
-# Atelier du Brostein — Fint tøy. Stygt vær.
+# Atelier du Brostein (ADB) — Fint tøy. Stygt vær.
 
-> Markdown-versjon av [forsiden](https://atelierdubrostein.no/), basert på index.html per 27. oktober 2026. Språk: norsk bokmål.
+> Markdown-versjon av [forsiden](https://atelierdubrostein.no/), basert på index.html per 14. desember 2026. Språk: norsk bokmål.
 
-[ATELIER DU BROSTEIN](https://atelierdubrostein.no/) · [Instagram](https://www.instagram.com/atelierdubrostein/)
+[ATELIER DU BROSTEIN](https://atelierdubrostein.no/) · [ROADS / 001](https://atelierdubrostein.no/roads/) · [Instagram](https://www.instagram.com/atelierdubrostein/)
 
 Collection 01 / Under utvikling
 
@@ -32,6 +32,12 @@ Collection 01 er under utvikling. Første steg er prøver av trøye og bib. Bild
 
 [Følg utviklingen](https://www.instagram.com/atelierdubrostein/)
 
+## Ridden. Not staged.
+
+Field notes / 001. Four days on the stones. Flanders, Oudenaarde, Arenberg and the Muur.
+
+[Explore the roads](https://atelierdubrostein.no/roads/)
+
 ---
 
-© 2026 Atelier du Brostein · [@atelierdubrostein](https://www.instagram.com/atelierdubrostein/)
+© 2026 Atelier du Brostein (ADB) · [@atelierdubrostein](https://www.instagram.com/atelierdubrostein/)

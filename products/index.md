@@ -16,6 +16,6 @@ En mørk bibshorts fra Collection 01. Brede seler, et diskret uttrykk og oppmerk
 
 ## Et lite atelier
 
-Atelier du Brostein er et lite sykkelprosjekt fra Oslo. Vi jobber med passform, komfort og detaljene før første produksjon. Pris og endelige størrelsesguider kommer senere. Bildene viser prøveplagg hos produsenten; bilder fra bruk og flere testnotater kommer etter hvert.
+Atelier du Brostein (ADB) er et lite sykkelprosjekt fra Oslo. Vi jobber med passform, komfort og detaljene før første produksjon. Pris og endelige størrelsesguider kommer senere. Bildene viser prøveplagg hos produsenten; bilder fra bruk og flere testnotater kommer etter hvert.
 
 På produktsidene kan du dele din mening uten navn, e-post eller innlogging. Størrelse og flere detaljer er frivillig. Ingen kjøpsplikt.

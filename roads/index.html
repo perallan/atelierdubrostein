@@ -36,6 +36,65 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "Organization",
+          "@id": "https://atelierdubrostein.no/#organization",
+          "name": "ATELIER DU BROSTEIN",
+          "alternateName": [
+            "ADB",
+            "Atelier du Brostein"
+          ],
+          "url": "https://atelierdubrostein.no/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://atelierdubrostein.no/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "email": "atelier@atelierdubrostein.no",
+          "description": "Atelier du Brostein (ADB) er et lite atelier for sykkeltøy fra Oslo. Sykkeltøy for landevei, brostein og dårlig dømmekraft.",
+          "slogan": "Fint tøy. Stygt vær.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Oslo",
+            "addressCountry": "NO"
+          },
+          "brand": {
+            "@id": "https://atelierdubrostein.no/#brand"
+          },
+          "sameAs": [
+            "https://www.instagram.com/atelierdubrostein/"
+          ]
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://atelierdubrostein.no/#brand",
+          "name": "ATELIER DU BROSTEIN",
+          "alternateName": [
+            "ADB",
+            "Atelier du Brostein"
+          ],
+          "url": "https://atelierdubrostein.no/",
+          "logo": "https://atelierdubrostein.no/icon-512.png",
+          "slogan": "Fint tøy. Stygt vær."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://atelierdubrostein.no/#website",
+          "url": "https://atelierdubrostein.no/",
+          "name": "ATELIER DU BROSTEIN",
+          "alternateName": [
+            "ADB",
+            "Atelier du Brostein"
+          ],
+          "publisher": {
+            "@id": "https://atelierdubrostein.no/#organization"
+          },
+          "inLanguage": [
+            "nb-NO",
+            "en"
+          ]
+        },
+        {
           "@type": "WebPage",
           "@id": "https://atelierdubrostein.no/roads/#webpage",
           "url": "https://atelierdubrostein.no/roads/",

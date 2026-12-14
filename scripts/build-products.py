@@ -9,6 +9,7 @@ from pathlib import Path
 from label_artwork import build_artwork
 from social_images import rendered_image
 from product_data import TECH, TECH_SOURCE, CARE_STEPS, CARE_PENDING, CARE_ANSWER, ORIGIN_NAME
+from site_entities import with_site_entities, BRAND_ID, ORGANIZATION_ID, WEBSITE_ID
 
 ROOT = Path(__file__).resolve().parents[1]
 build_artwork(ROOT / 'products/assets')
@@ -121,7 +122,7 @@ def head(slug, title, description, image, graph):
     url = f'{BASE}/{slug}/'
     dimensions = image_size(image, 1440)
     social = rendered_image(slug) or dict(url=f'{BASE}/products/assets/{image}-1440.jpg', alt=title + ' – prøve fra Collection 01', width=dimensions[0], height=dimensions[1], mime='image/jpeg')
-    structured_data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
+    structured_data = json.dumps({'@context': 'https://schema.org', '@graph': with_site_entities(graph)}, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<!doctype html>
 <html lang="nb">
 <head>
@@ -193,7 +194,7 @@ def header(slug):
 
 
 def footer():
-    return '<footer><span>© 2026 Atelier du Brostein</span><a href="/products/">Collection 01</a><a href="mailto:atelier@atelierdubrostein.no">atelier@atelierdubrostein.no</a>' + text_link('https://www.instagram.com/atelierdubrostein/', 'Instagram', 'diagonal') + '</footer>'
+    return '<footer><span>© 2026 Atelier du Brostein (ADB)</span><a href="/products/">Collection 01</a><a href="mailto:atelier@atelierdubrostein.no">atelier@atelierdubrostein.no</a>' + text_link('https://www.instagram.com/atelierdubrostein/', 'Instagram', 'diagonal') + '</footer>'
 
 
 def options(name, label, values):
@@ -233,14 +234,13 @@ for p in PRODUCTS:
         ('Viser bildene det ferdige produktet?', 'Bildene viser de første prøveplaggene fotografert hos produsenten. Merking og enkelte detaljer kan bli justert før produksjon. Bilder fra bruk kommer etter hvert.'),
         ('Er tilbakemeldingen anonym?', 'Du trenger ikke oppgi navn, e-post eller logge inn. Vi lagrer ikke IP-adresse med svaret. Unngå personlige opplysninger i kommentaren. Nettstedet bruker Google Analytics, men friteksten sendes ikke til analyseverktøyet.'),
     ]
-    org = {'@type': 'Organization', '@id': BASE + '/#organization', 'name': 'Atelier du Brostein', 'url': BASE + '/', 'logo': BASE + '/icon-512.png', 'email': 'atelier@atelierdubrostein.no'}
-    graph = [org,
-        {'@type': 'Brand', '@id': BASE + '/#brand', 'name': 'Atelier du Brostein'},
-        {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': name + ' – ' + p['category'], 'inLanguage': 'nb-NO', 'mainEntity': {'@id': url + '#product'}, 'hasPart': {'@id': url + '#faq'}, 'breadcrumb': {'@id': url + '#breadcrumbs'}},
-        {'@type': 'Product', '@id': url + '#product', 'name': name, 'url': url, 'description': p['description'], 'category': p['category'], 'color': 'Brostein Charcoal', 'countryOfOrigin': {'@type': 'Country', 'name': ORIGIN_NAME}, 'brand': {'@id': BASE + '/#brand'}, 'image': [f'{BASE}/products/assets/{p["hero"]}-1440.jpg']},
+    graph = [
+        {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': name + ' – ' + p['category'], 'inLanguage': 'nb-NO', 'isPartOf': {'@id': WEBSITE_ID}, 'mainEntity': {'@id': url + '#product'}, 'hasPart': {'@id': url + '#faq'}, 'breadcrumb': {'@id': url + '#breadcrumbs'}},
+        {'@type': 'Product', '@id': url + '#product', 'name': name, 'url': url, 'description': p['description'], 'category': p['category'], 'color': 'Brostein Charcoal', 'countryOfOrigin': {'@type': 'Country', 'name': ORIGIN_NAME}, 'brand': {'@id': BRAND_ID}, 'image': [f'{BASE}/products/assets/{p["hero"]}-1440.jpg']},
         {'@type': 'BreadcrumbList', '@id': url + '#breadcrumbs', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Collection 01', 'item': BASE + '/products/'},
-            {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url}]},
+            {'@type': 'ListItem', 'position': 1, 'name': 'Atelier du Brostein', 'item': BASE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Collection 01', 'item': BASE + '/products/'},
+            {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
         {'@type': 'FAQPage', '@id': url + '#faq', 'url': url + '#faq', 'isPartOf': {'@id': url + '#webpage'}, 'about': {'@id': url + '#product'}, 'mainEntity': [
             {'@type': 'Question', '@id': url + f'#faq-{i}', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for i, (q, a) in enumerate(faqs, 1)]},
     ]
@@ -272,12 +272,12 @@ for p in PRODUCTS:
 
 url = BASE + '/products/'
 graph = [
-    {'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': 'Collection 01 – Atelier du Brostein', 'inLanguage': 'nb-NO', 'mainEntity': {'@id': url + '#products'}},
+    {'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': 'Collection 01 – Atelier du Brostein', 'inLanguage': 'nb-NO', 'isPartOf': {'@id': WEBSITE_ID}, 'about': {'@id': ORGANIZATION_ID}, 'mainEntity': {'@id': url + '#products'}},
     {'@type': 'ItemList', '@id': url + '#products', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': p['name'], 'url': f'{BASE}/{p["slug"]}/'} for i, p in enumerate(PRODUCTS, 1)]},
 ]
 content = head('products', 'Collection 01 – Jersey 01 & Bib 01', 'Sykkeltøy for landevei, brostein og dårlig dømmekraft. Se de første prøvene av Jersey 01 og Bib 01, og vær med på å forme Collection 01.', 'jersey-front', graph)
 cards = ''.join(f'''<article class="product-card"><a href="/{p['slug']}/" data-product-link="{p['slug']}"><div class="card-photo">{photo(p['hero'], p['hero_alt'], True)}</div><div class="card-copy"><p class="eyebrow">Collection 01 / {p['category']}</p><h2>{p['name']}{arrow('diagonal')}</h2><p>{p['description']}</p><span class="card-cta adb-link__label">Se plagget &amp; si hva du synes</span></div></a></article>''' for p in PRODUCTS)
-content += f'''<body class="page-products">{header('products')}<main id="main"><section class="collection-intro"><p class="eyebrow">Atelier du Brostein / Collection 01</p><h1>Fint tøy.<br><span>Stygt vær.</span></h1><p class="collection-punchline">Sykkeltøy for landevei, brostein<br class="desktop-break"> og dårlig dømmekraft.</p><p class="intro-copy">To plagg. De første prøvene. Nå trenger vi noen ærlige meninger før den første lille bestillingen.</p>{text_link("#plagg", "Ta en nærmere titt", "down", "text-link")}<span class="collection-number" aria-hidden="true">01</span></section><section class="product-cards" id="plagg" aria-label="Plaggene i Collection 01">{cards}</section><section class="section collection-story"><div><p class="eyebrow">Et lite atelier / Oslo, Norge</p><h2>Startet som en spøk.<br>Nå kan vi ta det på.</h2></div><div><p>Atelier du Brostein er et lite sykkelprosjekt med en urimelig forkjærlighet for brostein. Vi jobber med passform, komfort og de små detaljene før første produksjon.</p><p>På produktsidene kan du se nærmere på prøvene og si hva du synes. Ingen innlogging. Ingen kjøpsplikt. Ett svar er nok – og om du deler størrelsen din, hjelper det oss å planlegge.</p><p class="small">Pris og endelige størrelsesguider kommer senere. Bildene viser prøveplagg hos produsenten. Bilder fra bruk og flere testnotater kommer etter hvert.</p></div></section></main>{footer()}
+content += f'''<body class="page-products">{header('products')}<main id="main"><section class="collection-intro"><p class="eyebrow">Atelier du Brostein / Collection 01</p><h1>Fint tøy.<br><span>Stygt vær.</span></h1><p class="collection-punchline">Sykkeltøy for landevei, brostein<br class="desktop-break"> og dårlig dømmekraft.</p><p class="intro-copy">To plagg. De første prøvene. Nå trenger vi noen ærlige meninger før den første lille bestillingen.</p>{text_link("#plagg", "Ta en nærmere titt", "down", "text-link")}<span class="collection-number" aria-hidden="true">01</span></section><section class="product-cards" id="plagg" aria-label="Plaggene i Collection 01">{cards}</section><section class="section collection-story"><div><p class="eyebrow">Et lite atelier / Oslo, Norge</p><h2>Startet som en spøk.<br>Nå kan vi ta det på.</h2></div><div><p>Atelier du Brostein (ADB) er et lite sykkelprosjekt med en urimelig forkjærlighet for brostein. Vi jobber med passform, komfort og de små detaljene før første produksjon.</p><p>På produktsidene kan du se nærmere på prøvene og si hva du synes. Ingen innlogging. Ingen kjøpsplikt. Ett svar er nok – og om du deler størrelsen din, hjelper det oss å planlegge.</p><p class="small">Pris og endelige størrelsesguider kommer senere. Bildene viser prøveplagg hos produsenten. Bilder fra bruk og flere testnotater kommer etter hvert.</p></div></section></main>{footer()}
 <script>
 const allowedSources = ['facebook','instagram','linkedin','strava','bike2work','torrox','qr'];
 const entry = new URLSearchParams(location.search).get('source');
@@ -300,7 +300,7 @@ To plagg. De første prøvene. Nå trenger vi noen ærlige meninger før den fø
 
 ## Et lite atelier
 
-Atelier du Brostein er et lite sykkelprosjekt fra Oslo. Vi jobber med passform, komfort og detaljene før første produksjon. Pris og endelige størrelsesguider kommer senere. Bildene viser prøveplagg hos produsenten; bilder fra bruk og flere testnotater kommer etter hvert.
+Atelier du Brostein (ADB) er et lite sykkelprosjekt fra Oslo. Vi jobber med passform, komfort og detaljene før første produksjon. Pris og endelige størrelsesguider kommer senere. Bildene viser prøveplagg hos produsenten; bilder fra bruk og flere testnotater kommer etter hvert.
 
 På produktsidene kan du dele din mening uten navn, e-post eller innlogging. Størrelse og flere detaljer er frivillig. Ingen kjøpsplikt.
 ''', encoding='utf-8')

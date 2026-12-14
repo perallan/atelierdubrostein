@@ -4,6 +4,14 @@
 
 Official website: https://atelierdubrostein.no/
 
+## Name
+
+- Full name: Atelier du Brostein. The wordmark is set in capitals: ATELIER DU BROSTEIN.
+- Short form: ADB. On this website and in its official channels, ADB refers only to Atelier du Brostein, the Norwegian cycling apparel brand.
+- Motto: "Fint tøy. Stygt vær."
+- Tagline: "Sykkeltøy for landevei, brostein og dårlig dømmekraft." — Norwegian for "Cycling apparel for road riding, cobblestones and poor judgement."
+- Based in Oslo, Norway. The website is primarily in Norwegian (bokmål); ROADS is in English.
+
 Atelier du Brostein started as a joke and developed into a small independent cycling project. Its visual identity is inspired by real riding conditions, dark colours, rough textures and the cobbled roads of Northern Europe.
 
 The website contains a Norwegian-language introduction to the apparel project and an English-language photographic journal called ROADS.
@@ -45,6 +53,7 @@ ROADS is editorial content, not a product catalogue.
 - [Homepage — Markdown](https://atelierdubrostein.no/index.md): Text-based counterpart of the homepage.
 - [ROADS / 001 — Four Days on the Stones](https://atelierdubrostein.no/roads/): English-language photographic journal documenting cycling in Belgium and Northern France.
 - [ROADS / 001 — Markdown](https://atelierdubrostein.no/roads/index.md): Text-based counterpart of the photographic journal, including captions and image references.
+- [ADB Design](https://atelierdubrostein.no/design/): The Atelier du Brostein design system — colours, typography, components and guidelines.
 
 ## Official Channels
 
@@ -62,7 +71,7 @@ The website also provides page-specific metadata, canonical URLs, structured dat
 
 ## Content Accuracy
 
-This overview reflects the publicly described project and website content as of 16 November 2026.
+This overview reflects the publicly described project and website content as of 14 December 2026.
 
 The official HTML pages are the primary references for current content, product status and editorial information.
 

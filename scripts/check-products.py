@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check static drafts, linked assets, FAQ parity, GA and soft-launch boundaries."""
 import json
+import re
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -98,6 +100,22 @@ for slug in ('products', 'jersey-01', 'bib-01'):
     for public in ('index.html', 'sitemap.xml', 'llms.txt'):
         assert '/' + slug + '/' not in (ROOT / public).read_text(), (public, slug)
     print('OK /' + slug + '/: links, assets, metadata, JSON-LD, FAQ parity, GA, noindex')
+
+sys.path.insert(0, str(ROOT / 'scripts'))
+from site_entities import SITE_ENTITIES, SHARED_IDS, NAME
+for relative in ('index.html', 'roads/index.html', 'products/index.html', 'jersey-01/index.html', 'bib-01/index.html'):
+    graphs = [node for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (ROOT / relative).read_text(), re.S) for node in json.loads(block)['@graph']]
+    nodes = {node.get('@id'): node for node in graphs}
+    assert len(nodes) == len(graphs), ('Duplicate @id', relative)
+    for entity in SITE_ENTITIES:
+        assert nodes.get(entity['@id']) == entity, ('Shared entity drift', relative, entity['@id'])
+    for node in graphs:
+        refs = re.findall(r"'@id': '([^']+)'", repr({k: v for k, v in node.items() if k != '@id'}))
+        for ref in refs:
+            if ref.startswith('https://atelierdubrostein.no/#'):
+                assert ref in nodes, ('Unresolved shared reference', relative, ref)
+assert NAME == 'ATELIER DU BROSTEIN' and 'ADB' in SITE_ENTITIES[0]['alternateName']
+print('OK shared JSON-LD: Organization, Brand and WebSite identical on all public pages (' + ', '.join(sorted(SHARED_IDS)) + ')')
 
 js = (ROOT / 'products/products.js').read_text()
 tracking = js[js.index("track('product_feedback_submit'"):js.index('} catch {', js.index("track('product_feedback_submit'"))]
