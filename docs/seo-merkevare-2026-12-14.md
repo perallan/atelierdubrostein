@@ -97,3 +97,15 @@ Gjør deretter dette:
 3. Last opp `llms.txt`, `llms-full.txt` og `sitemap.xml` til slutt.
 
 Etter opplasting sender du sitemap på nytt i Search Console og ber om indeksering av `/jersey-01/` og `/bib-01/`.
+
+### Lenke fra forsiden (godkjent samme dag)
+
+Forsiden lenker nå til `/products/` fra to steder: punktet COLLECTION 01 i menyen og lenken «Se prøvene av Jersey 01 og Bib 01» i teksten om Collection 01. Lenkene bruker de felles lenke- og pilkomponentene.
+
+Kontrollert lokalt:
+
+- Menyen får plass ved 1280, 375 og 320 px, både i full og kompakt header.
+- Siden scroller ikke horisontalt.
+- Hover og tastaturfokus er synlige.
+
+`/products/` har fortsatt `noindex, follow`. Lenkene videre til Jersey 01 og Bib 01 blir likevel fulgt. Hvis oversiktssiden også skal kunne vises i søk, må du endre `INDEXED` i `scripts/build-products.py`.

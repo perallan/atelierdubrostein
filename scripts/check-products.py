@@ -98,11 +98,13 @@ for slug in ('products', 'jersey-01', 'bib-01'):
                 assert faq['question'] == question['name']
                 assert faq['answer'] == question['acceptedAnswer']['text']
     assert (ROOT / slug / 'index.md').exists(), slug
-    # Homepage navigation is unchanged; indexed product pages are discoverable via sitemap and llms files.
-    assert '/' + slug + '/' not in (ROOT / 'index.html').read_text(), ('index.html', slug)
-    for public in ('sitemap.xml', 'llms.txt', 'llms-full.txt'):
+    # The homepage links to the Collection 01 overview (approved 14 December 2026), not to each product.
+    assert ('href="/' + slug + '/"' in (ROOT / 'index.html').read_text()) == (slug == 'products'), ('index.html', slug)
+    for public in ('sitemap.xml', 'llms.txt'):
         listed = re.search(r'https://atelierdubrostein\.no/' + slug + r'/(?![\w-])', (ROOT / public).read_text()) is not None
         assert listed == indexed, (public, slug, 'listed' if listed else 'missing')
+    if indexed:
+        assert 'https://atelierdubrostein.no/' + slug + '/' in (ROOT / 'llms-full.txt').read_text(), ('llms-full.txt', slug)
     print('OK /' + slug + '/: links, assets, metadata, JSON-LD, FAQ parity, GA, ' + ('index' if indexed else 'noindex'))
 
 sys.path.insert(0, str(ROOT / 'scripts'))

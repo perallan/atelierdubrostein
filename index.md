@@ -2,7 +2,7 @@
 
 > Markdown-versjon av [forsiden](https://atelierdubrostein.no/), basert på index.html per 14. desember 2026. Språk: norsk bokmål.
 
-[ATELIER DU BROSTEIN](https://atelierdubrostein.no/) · [ROADS / 001](https://atelierdubrostein.no/roads/) · [Instagram](https://www.instagram.com/atelierdubrostein/)
+[ATELIER DU BROSTEIN](https://atelierdubrostein.no/) · [Collection 01](https://atelierdubrostein.no/products/) · [ROADS / 001](https://atelierdubrostein.no/roads/) · [Instagram](https://www.instagram.com/atelierdubrostein/)
 
 Collection 01 / Under utvikling
 
@@ -29,6 +29,8 @@ Så kom de første bestillingene.
 Nå tar vi ideen videre. Mørkt sykkeltøy, små detaljer og en urimelig forkjærlighet for brostein.
 
 Collection 01 er under utvikling. Første steg er prøver av trøye og bib. Bildene viser konseptet — følg veien fra idé til de første plaggene.
+
+[Se prøvene av Jersey 01 og Bib 01](https://atelierdubrostein.no/products/)
 
 [Følg utviklingen](https://www.instagram.com/atelierdubrostein/)
 
