@@ -77,3 +77,23 @@ Gjør deretter dette:
 - `git diff --check`: OK.
 - `npm run design:build` kunne ikke kjøres fordi Storybook-avhengighetene ikke er installert (`npm run design:install`). Endringene berører ikke `design/`.
 - Visuelt sjekket i lokal forhåndsvisning, desktop og 375 px: bunnteksten på forsiden og Jersey 01, og teksten på samlesiden. Den lokale forsiden viser «[email protected]» fordi den lagrede HTML-en inneholder Cloudflares maskering. I produksjon dekodes adressen.
+
+## Oppfølging samme dag – godkjent av Per Allan
+
+- **Jersey 01 og Bib 01 er åpnet for indeksering** (`index, follow`) og ført opp i `sitemap.xml`, `llms.txt` og `llms-full.txt`. `/products/` beholder `noindex, follow`. Ingen av sidene er lagt i forsidens navigasjon. Det er et eget designvalg, men en lenke fra forsiden vil gi produktsidene vesentlig mer tyngde enn sitemap alene.
+- Produktsidene har Product-markup uten `offers`, `review` og `aggregateRating`. Det er bevisst, fordi vi ikke dikter opp priser eller anmeldelser. Rich Results Test vil derfor melde at produktutdrag ikke er tilgjengelige. Det hindrer ikke indeksering.
+- **`llms-full.txt`** er ny. Den inneholder en kort introduksjon til merket (navn og opphav, motto, tagline), en tabell over hva som er kjent og ukjent, en norsk–engelsk ordliste og full tekst fra forsiden, Jersey 01, Bib 01 og Roads. Den genereres av `scripts/build-llms-full.py`, som `build-products.py` kjører til slutt. Kontrollskriptet sjekker at indekserte og ikke-indekserte sider er ført opp riktig.
+- **`sameAs`:** Nye offisielle profiler legges i `SAME_AS` i `scripts/site_entities.py` når de finnes (godkjent). Regelen står i AGENTS.md.
+- **Instagram-bio:** «Atelier du Brostein (ADB)» må endres i Instagram av Per Allan selv.
+- **Google Fonts er fjernet.** DM Sans og Instrument Serif (vanlig og kursiv) er lastet ned som WOFF2 med OFL-lisens til `fonts/` med samme installasjonsskript som IBM Plex Sans. `@import` i `styles.css` og `preconnect` på forsiden er fjernet. Lokalt er det kontrollert at fontene lastes, at det ikke går noen forespørsler til Google, og at forsiden og Roads ser identiske ut med produksjon.
+
+### Opplastingsrekkefølge
+
+1. Last opp disse filene først:
+   - `fonts/dm-sans*.woff2`, `fonts/instrument-serif*.woff2`, `fonts/dm-sans.css` og `fonts/instrument-serif.css`
+   - OFL-filene
+   - `styles.css`
+2. Last deretter opp `index.html`, `roads/index.html`, `jersey-01/`, `bib-01/` og `products/` (HTML og MD).
+3. Last opp `llms.txt`, `llms-full.txt` og `sitemap.xml` til slutt.
+
+Etter opplasting sender du sitemap på nytt i Search Console og ber om indeksering av `/jersey-01/` og `/bib-01/`.

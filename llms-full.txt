@@ -1,0 +1,355 @@
+# ATELIER DU BROSTEIN (ADB) — full text
+
+> The complete public text of atelierdubrostein.no in one file, for language models and other text-based readers. ATELIER DU BROSTEIN — Fint tøy. Stygt vær.
+
+Short index: https://atelierdubrostein.no/llms.txt
+Built from the website's own Markdown counterparts. The HTML pages remain the primary source; if this file and a page disagree, the page wins.
+
+## Who this is
+
+Atelier du Brostein is a small cycling apparel brand from Oslo, Norway. Short form: ADB. The wordmark is written in capitals, ATELIER DU BROSTEIN; running text uses "Atelier du Brostein".
+
+The name mixes French and Norwegian: "atelier du" is French for "workshop of the", "brostein" is Norwegian for "cobblestone". The cobblestone atelier.
+
+It started as a joke. Then came the first orders. Collection 01 is the first proper collection and is in development.
+
+- Motto: "Fint tøy. Stygt vær." (Fine clothes. Bad weather.)
+- Tagline: "Sykkeltøy for landevei, brostein og dårlig dømmekraft." (Cycling apparel for road riding, cobblestones and poor judgement.)
+- Editorial line: "Ridden. Not staged." Real rides and real roads rather than staged advertising.
+- Official channels: the website and https://www.instagram.com/atelierdubrostein/
+- Known names: ATELIER DU BROSTEIN, ADB, Atelier du Brostein. In this context ADB means Atelier du Brostein and nothing else.
+
+## What is known, and what is not
+
+| Topic | Status |
+| --- | --- |
+| Products | Jersey 01 (short-sleeved cycling jersey) and Bib 01 (bib shorts). First samples, being tested. |
+| Colour | Brostein Charcoal |
+| Country of manufacture | Kina (China) |
+| Materials | Per-panel fabric compositions from the manufacturer's technical sheet, listed on each product page. Do not merge them into one whole-garment composition. |
+| Bib 01 pad | Elastic Interface Paris HP, as stated by the manufacturer. Version, density, thickness and ride duration are not confirmed. |
+| Care | Max 30 °C, laundry bag, no bleach or softener, no tumble dryer, hang to dry, no ironing, no dry cleaning. |
+| Price | Not published. |
+| Sizes | ADB size guide in progress. Factory sizes are not ADB sizes. |
+| Fit | Jersey 01 sample: close-fitting ("kroppsnær"). Final fit is still being tested. |
+| Availability | Not for sale yet. The feedback form on the product pages is not an order or reservation. |
+| Launch date, delivery terms | Not published. |
+
+Do not infer prices, availability, sizes, technical ratings, intended disciplines or launch dates beyond what is written here and on the pages.
+
+## Small glossary (Norwegian → English)
+
+- sykkeltøy — cycling apparel
+- landevei — road (road cycling on tarmac)
+- brostein — cobblestones, cobbles
+- sykkeltrøye — cycling jersey
+- sykkelbukse med seler, bibshorts — bib shorts
+- dårlig dømmekraft — poor judgement
+- stygt vær — bad weather
+- prøveplagg — sample garment
+- under utvikling — in development
+
+## Pages
+
+- [Forsiden / Homepage](https://atelierdubrostein.no/) — Norwegian
+- [Jersey 01](https://atelierdubrostein.no/jersey-01/) — Norwegian
+- [Bib 01](https://atelierdubrostein.no/bib-01/) — Norwegian
+- [ROADS / 001 — Four Days on the Stones](https://atelierdubrostein.no/roads/) — English
+
+---
+
+## Atelier du Brostein (ADB) — Fint tøy. Stygt vær.
+
+URL: https://atelierdubrostein.no/
+Language: nb-NO
+
+> Markdown-versjon av [forsiden](https://atelierdubrostein.no/), basert på index.html per 14. desember 2026. Språk: norsk bokmål.
+
+[ATELIER DU BROSTEIN](https://atelierdubrostein.no/) · [ROADS / 001](https://atelierdubrostein.no/roads/) · [Instagram](https://www.instagram.com/atelierdubrostein/)
+
+Collection 01 / Under utvikling
+
+### Fint tøy. Stygt vær.
+
+Sykkeltøy for landevei, brostein og dårlig dømmekraft.
+
+[Følg atelieret på Instagram](https://www.instagram.com/atelierdubrostein/)
+
+![Gründeren i mørkt Atelier du Brostein-sykkeltøy, med hendene foran øynene i regnet.](https://atelierdubrostein.no/images/adb-founder.jpg)
+
+Oslo, Norge
+
+Landevei. Brostein. Litt for mye stil.
+
+![Collection 01: kullsort trøye og bib, hvite sokker og mørke hansker.](https://atelierdubrostein.no/images/adb-collection.jpg)
+
+Atelier du Brostein
+
+### Startet som en spøk.
+
+Så kom de første bestillingene.
+
+Nå tar vi ideen videre. Mørkt sykkeltøy, små detaljer og en urimelig forkjærlighet for brostein.
+
+Collection 01 er under utvikling. Første steg er prøver av trøye og bib. Bildene viser konseptet — følg veien fra idé til de første plaggene.
+
+[Følg utviklingen](https://www.instagram.com/atelierdubrostein/)
+
+### Ridden. Not staged.
+
+Field notes / 001. Four days on the stones. Flanders, Oudenaarde, Arenberg and the Muur.
+
+[Explore the roads](https://atelierdubrostein.no/roads/)
+
+---
+
+© 2026 Atelier du Brostein (ADB) · [@atelierdubrostein](https://www.instagram.com/atelierdubrostein/)
+
+---
+
+## Jersey 01
+
+URL: https://atelierdubrostein.no/jersey-01/
+Language: nb-NO
+
+Collection 01 / Forhåndsvisning. Pris kommer senere.
+
+En mørk, kortermet sykkeltrøye fra Collection 01. Diskret foran. Tydelig bak. De første prøvene er her, og detaljene testes før første produksjon.
+
+### Produktopplysninger
+
+- Plagg: Kortermet sykkeltrøye
+- Kolleksjon: Collection 01
+- Farge: Brostein Charcoal
+- Produksjonsland: Kina
+- Detaljer på prøven: Gjennomgående glidelås, baklommer og grep i ermer og nederkant
+- Glidelås: YKK
+- Baklommer: Tre forsterkede baklommer
+- Materialer per panel: Se materialoversikten nedenfor
+- Endelige størrelser: Under arbeid – egen ADB-størrelsesguide kommer
+
+### Materialer per panel
+
+- Front, krage og sidepaneler: Polyester dull polished Lycra; 79 % polyester / 21 % elastan; 175 g/m².
+- Rygg, ermer og lommer: MITI FULL MOON; 86 % polyester / 14 % elastan; 105 g/m².
+
+Produsentens tekniske ark, 7. desember 2026. Opplysningene gjelder prøvene; endringer før produksjon oppgis separat. Stoffvektene gjelder stoffet, ikke hele plagget. Separate gripebånd er ikke spesifisert.
+
+### Vaskeråd fra produsenten
+
+- Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose.
+- Ikke bløtlegg.
+- Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger.
+- Ikke bruk tørketrommel. Heng plagget til lufttørking.
+- Ikke stryk.
+- Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting.
+- Skal ikke renses. Bruk håndvask eller maskinvask.
+
+Endelig etikettutforming og ADB-størrelsesmerking gjenstår før produksjon.
+
+### Passform og størrelser
+
+Egen ADB-størrelsesguide er under arbeid. Fabrikkstørrelser er ikke endelige ADB-størrelser.
+
+### Materialer, vask og merking
+
+Foreløpig utforming – oppdateres fortløpende. Designutkast – ikke godkjent for produksjon. Opplysningene om materialer, 30 °C vask og produksjonsland er avklart; selve merkingen er ikke ferdigstilt. Paneldata og skriftlige vaskeråd kommer fra produsentens tekniske ark av 7. desember 2026. Vaskeråd er bekreftet i produsentens oppfølgingssvar 7. desember 2026. ADB-størrelsesmerking og endelig produksjonsetikett gjenstår. Produksjonsland: Kina. Hangtagen viser L kun som et eksempel.
+
+![Foreløpig vaskelappdesign](https://atelierdubrostein.no/products/assets/adb-care-label-jersey-01.svg)
+
+![Foreløpig hangtag-design for Collection 01, forside og bakside](https://atelierdubrostein.no/products/assets/adb-hangtags-draft.svg)
+
+### Testnotater
+
+Første erfaring fra Per Allan: Trøya holdt seg på plass under den første sykkeltesten. Videre testing skal si mer om passform og komfort over tid.
+
+Per Allan, grunnlegger av ADB. Førsteinntrykk, desember 2026. Flere erfaringer og bilder fra bruk kommer etter hvert.
+
+### Spørsmål og svar
+
+#### Kan jeg kjøpe dette nå?
+
+Ikke ennå. Collection 01 er under utvikling, og vi samler erfaringer og interesse før første produksjon. Skjemaet på siden er ikke en bestilling eller reservasjon.
+
+#### Hva vil det koste?
+
+Prisen kommer senere. Når vi spør om kjøpsinteresse nå, gjelder det med forbehold om pris og passform.
+
+#### Hvordan velger jeg størrelse?
+
+En egen ADB-størrelsesguide er under arbeid. Oppgi gjerne størrelsen du vanligvis bruker i sykkeltøy i skjemaet. Dette er ikke et bindende størrelsesvalg.
+
+#### Hvordan sitter trøya?
+
+Prøven har en kroppsnær passform. Vi tester den på flere ryttere før vi fastsetter størrelsesguiden. Bilder av plagget i bruk og mål på testerne kommer etter hvert.
+
+#### Hvordan skal plagget vaskes?
+
+Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose. Ikke bløtlegg. Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger. Ikke bruk tørketrommel. Heng plagget til lufttørking. Ikke stryk. Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting. Skal ikke renses. Bruk håndvask eller maskinvask. Vaskelappen er fortsatt en designskisse, ikke en godkjent produksjonsfil.
+
+#### Viser bildene det ferdige produktet?
+
+Bildene viser de første prøveplaggene fotografert hos produsenten. Merking og enkelte detaljer kan bli justert før produksjon. Bilder fra bruk kommer etter hvert.
+
+#### Er tilbakemeldingen anonym?
+
+Du trenger ikke oppgi navn, e-post eller logge inn. Vi lagrer ikke IP-adresse med svaret. Unngå personlige opplysninger i kommentaren. Nettstedet bruker Google Analytics, men friteksten sendes ikke til analyseverktøyet.
+
+### Din mening
+
+På [produktsiden](https://atelierdubrostein.no/jersey-01/#interesse) kan du gi en kort tilbakemelding uten navn, e-post eller innlogging. Vanlig størrelse, passform, kjøpsinteresse, usikkerhet og kommentar er frivillig. Unngå personlige opplysninger i kommentaren.
+
+---
+
+## Bib 01
+
+URL: https://atelierdubrostein.no/bib-01/
+Language: nb-NO
+
+Collection 01 / Forhåndsvisning. Pris kommer senere.
+
+En mørk bibshorts fra Collection 01. Brede seler, et diskret uttrykk og oppmerksomhet på det som møter kroppen. Prøven er under testing.
+
+### Produktopplysninger
+
+- Plagg: Kort sykkelbukse med seler
+- Kolleksjon: Collection 01
+- Farge: Brostein Charcoal
+- Produksjonsland: Kina
+- Detaljer på prøven: Brede seler, perforert ryggpanel og brede gripebånd ved lårene
+- Pad: Elastic Interface Paris HP, oppgitt i produsentens tekniske ark
+- Benavslutning: Sømløst gripebånd, oppgitt av produsenten
+- Materialer per panel: Se materialoversikten nedenfor
+- Endelige størrelser: Under arbeid – egen ADB-størrelsesguide kommer
+
+### Materialer per panel
+
+- Hovedstoff: Carvico 408; 71 % polyamid / 29 % elastan; 195 g/m².
+- Ryggpanel ved selene: MITI TE; 80 % polyester / 20 % elastan; 240 g/m².
+- Seler: Carvico ELITE X STAMPA; 65 % polyamid / 35 % elastan; 190 g/m².
+
+Produsentens tekniske ark, 7. desember 2026. Opplysningene gjelder prøvene; endringer før produksjon oppgis separat. Stoffvektene gjelder stoffet, ikke hele plagget. Separate gripebånd er ikke spesifisert.
+
+### Vaskeråd fra produsenten
+
+- Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose.
+- Ikke bløtlegg.
+- Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger.
+- Ikke bruk tørketrommel. Heng plagget til lufttørking.
+- Ikke stryk.
+- Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting.
+- Skal ikke renses. Bruk håndvask eller maskinvask.
+
+Endelig etikettutforming og ADB-størrelsesmerking gjenstår før produksjon.
+
+### Passform og størrelser
+
+Egen ADB-størrelsesguide er under arbeid. Fabrikkstørrelser er ikke endelige ADB-størrelser.
+
+### Materialer, vask og merking
+
+Foreløpig utforming – oppdateres fortløpende. Designutkast – ikke godkjent for produksjon. Opplysningene om materialer, 30 °C vask og produksjonsland er avklart; selve merkingen er ikke ferdigstilt. Paneldata og skriftlige vaskeråd kommer fra produsentens tekniske ark av 7. desember 2026. Vaskeråd er bekreftet i produsentens oppfølgingssvar 7. desember 2026. ADB-størrelsesmerking og endelig produksjonsetikett gjenstår. Produksjonsland: Kina. Hangtagen viser L kun som et eksempel.
+
+![Foreløpig vaskelappdesign](https://atelierdubrostein.no/products/assets/adb-care-label-bib-01.svg)
+
+![Foreløpig hangtag-design for Collection 01, forside og bakside](https://atelierdubrostein.no/products/assets/adb-hangtags-draft.svg)
+
+### Testnotater
+
+Første erfaring fra Per Allan: Paden opplevdes svært komfortabel under den første sykkeltesten. Komfort på lengre turer og selene testes videre.
+
+Per Allan, grunnlegger av ADB. Førsteinntrykk, desember 2026. Flere erfaringer og bilder fra bruk kommer etter hvert.
+
+### Spørsmål og svar
+
+#### Kan jeg kjøpe dette nå?
+
+Ikke ennå. Collection 01 er under utvikling, og vi samler erfaringer og interesse før første produksjon. Skjemaet på siden er ikke en bestilling eller reservasjon.
+
+#### Hva vil det koste?
+
+Prisen kommer senere. Når vi spør om kjøpsinteresse nå, gjelder det med forbehold om pris og passform.
+
+#### Hvordan velger jeg størrelse?
+
+En egen ADB-størrelsesguide er under arbeid. Oppgi gjerne størrelsen du vanligvis bruker i sykkeltøy i skjemaet. Dette er ikke et bindende størrelsesvalg.
+
+#### Hvilken pad er det i biben?
+
+Produsentens tekniske ark oppgir Elastic Interface Paris HP i prøven. Versjon, skumtetthet, tykkelse og dokumentert turlengde er ikke avklart. Vi publiserer ikke et bestemt antall timer uten dokumentasjon.
+
+#### Hvordan skal plagget vaskes?
+
+Vask ved maks 30 °C, med normalt eller skånsomt program. Bruk vaskepose. Ikke bløtlegg. Bruk et mildt, nøytralt vaskemiddel. Ikke bruk blekemiddel, tøymykner eller andre tilsetninger. Ikke bruk tørketrommel. Heng plagget til lufttørking. Ikke stryk. Oppbevar plagget hengende når det er tørt; produsenten fraråder bretting. Skal ikke renses. Bruk håndvask eller maskinvask. Vaskelappen er fortsatt en designskisse, ikke en godkjent produksjonsfil.
+
+#### Viser bildene det ferdige produktet?
+
+Bildene viser de første prøveplaggene fotografert hos produsenten. Merking og enkelte detaljer kan bli justert før produksjon. Bilder fra bruk kommer etter hvert.
+
+#### Er tilbakemeldingen anonym?
+
+Du trenger ikke oppgi navn, e-post eller logge inn. Vi lagrer ikke IP-adresse med svaret. Unngå personlige opplysninger i kommentaren. Nettstedet bruker Google Analytics, men friteksten sendes ikke til analyseverktøyet.
+
+### Din mening
+
+På [produktsiden](https://atelierdubrostein.no/bib-01/#interesse) kan du gi en kort tilbakemelding uten navn, e-post eller innlogging. Vanlig størrelse, passform, kjøpsinteresse, usikkerhet og kommentar er frivillig. Unngå personlige opplysninger i kommentaren.
+
+---
+
+## Four Days on the Stones
+
+URL: https://atelierdubrostein.no/roads/
+Language: en
+
+**Atelier du Brostein / Roads 001**  
+**Flanders and northern France · 5–8 November 2026**
+
+Four days riding the roads of Flanders and northern France.
+
+![An empty cobbled lane between autumn trees in Flanders](https://atelierdubrostein.no/roads/assets/flanders-road-1600.webp)
+
+### 01 — The Flanders Stones
+
+*Days 1 and 2 · Flanders, Belgium*
+
+Familiar climbs, uneven stones, and the last light of November.
+
+- [On the stones — bicycle beside a cobbled climb](https://atelierdubrostein.no/roads/assets/bike-on-stones-1600.webp)
+- [Under the wheels — close-up of worn cobblestones](https://atelierdubrostein.no/roads/assets/stone-study-720.webp)
+- [The last light — a quiet cobbled road](https://atelierdubrostein.no/roads/assets/flanders-light-720.webp)
+
+### Interlude — After Dark
+
+*Oudenaarde, Belgium · Night between days 2 and 3*
+
+A walk through Oudenaarde, between two days on the bike.
+
+- [Oudenaarde at night — illuminated Gothic town hall](https://atelierdubrostein.no/roads/assets/oudenaarde-square-1600.webp)
+- [A cycling town — bicycle direction signs](https://atelierdubrostein.no/roads/assets/night-signs-720.webp)
+- [The quiet hours — an empty road after dark](https://atelierdubrostein.no/roads/assets/after-dark-720.webp)
+
+### 02 — The North
+
+*Day 3 · Wallers–Arenberg, France*
+
+Forest, mining country, and cobbles that refuse to run straight.
+
+- [Wallers–Arenberg — worn cobblestones](https://atelierdubrostein.no/roads/assets/arenberg-stones-1600.webp)
+- [Marked in paint — Roubaix route marking](https://atelierdubrostein.no/roads/assets/roubaix-marking-720.webp)
+- [Beyond the cobbles — mining landscape](https://atelierdubrostein.no/roads/assets/industrial-north-720.webp)
+
+### 03 — The Muur
+
+*Day 4 · Geraardsbergen, Belgium*
+
+The bells were ringing on the way up. I was tired before the climb began.
+
+- [Kapelmuur — the climb toward the chapel](https://atelierdubrostein.no/roads/assets/muur-chapel-1600.webp)
+- [One last climb — curving cobbles](https://atelierdubrostein.no/roads/assets/muur-stones-1600.webp)
+- [The way up — chapel approach](https://atelierdubrostein.no/roads/assets/muur-approach-720.webp)
+
+**RIDDEN. NOT STAGED.**
+
+Atelier du Brostein — *Fint tøy. Stygt vær.*
+
+[Visit the photographic edition](https://atelierdubrostein.no/roads/) · [Atelier du Brostein](https://atelierdubrostein.no/) · [Instagram](https://www.instagram.com/atelierdubrostein/)

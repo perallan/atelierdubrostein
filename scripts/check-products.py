@@ -74,7 +74,8 @@ for slug in ('products', 'jersey-01', 'bib-01'):
     page = Page()
     page.feed(source)
     assert page.h1s == 1, slug
-    assert page.meta['robots'] == 'noindex, follow', slug
+    indexed = slug in ('jersey-01', 'bib-01')  # approved 14 December 2026
+    assert page.meta['robots'] == ('index, follow' if indexed else 'noindex, follow'), slug
     assert page.meta['og:url'] == 'https://atelierdubrostein.no/' + slug + '/', slug
     assert 'G-H5M2D723YM' in source and 'googletagmanager.com/gtag/js' in source, slug
     assert "location.hostname === 'atelierdubrostein.no'" in source, 'Local analytics isolation'
@@ -97,9 +98,12 @@ for slug in ('products', 'jersey-01', 'bib-01'):
                 assert faq['question'] == question['name']
                 assert faq['answer'] == question['acceptedAnswer']['text']
     assert (ROOT / slug / 'index.md').exists(), slug
-    for public in ('index.html', 'sitemap.xml', 'llms.txt'):
-        assert '/' + slug + '/' not in (ROOT / public).read_text(), (public, slug)
-    print('OK /' + slug + '/: links, assets, metadata, JSON-LD, FAQ parity, GA, noindex')
+    # Homepage navigation is unchanged; indexed product pages are discoverable via sitemap and llms files.
+    assert '/' + slug + '/' not in (ROOT / 'index.html').read_text(), ('index.html', slug)
+    for public in ('sitemap.xml', 'llms.txt', 'llms-full.txt'):
+        listed = re.search(r'https://atelierdubrostein\.no/' + slug + r'/(?![\w-])', (ROOT / public).read_text()) is not None
+        assert listed == indexed, (public, slug, 'listed' if listed else 'missing')
+    print('OK /' + slug + '/: links, assets, metadata, JSON-LD, FAQ parity, GA, ' + ('index' if indexed else 'noindex'))
 
 sys.path.insert(0, str(ROOT / 'scripts'))
 from site_entities import SITE_ENTITIES, SHARED_IDS, NAME
@@ -125,6 +129,14 @@ css = (ROOT / 'products/products.css').read_text()
 assert '@import' not in css and '@font-face' not in css and 'fonts.googleapis.com' not in css
 assert 'var(--font-body)' in css
 assert "'IBM Plex Sans'" in (ROOT / 'typography.css').read_text()
+for relative in ('styles.css', 'index.html', 'roads/index.html'):
+    text = (ROOT / relative).read_text()
+    assert 'fonts.googleapis.com' not in text and 'fonts.gstatic.com' not in text, ('Runtime Google Fonts request', relative)
+for stylesheet in ('dm-sans.css', 'instrument-serif.css'):
+    css = (ROOT / 'fonts' / stylesheet).read_text()
+    for name in re.findall(r"url\('\./([^']+)'\)", css):
+        assert (ROOT / 'fonts' / name).exists(), name
+    assert all('/fonts/' + stylesheet in (ROOT / page).read_text() for page in ('index.html', 'roads/index.html')), stylesheet
 for slug in ('products', 'jersey-01', 'bib-01'):
     assert '/fonts/ibm-plex-sans.css' in (ROOT / slug / 'index.html').read_text()
     assert '/tokens.css' in (ROOT / slug / 'index.html').read_text()

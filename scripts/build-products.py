@@ -14,6 +14,9 @@ from site_entities import with_site_entities, BRAND_ID, ORGANIZATION_ID, WEBSITE
 ROOT = Path(__file__).resolve().parents[1]
 build_artwork(ROOT / 'products/assets')
 BASE = 'https://atelierdubrostein.no'
+# Per Allan approved indexing of the two product pages on 14 December 2026.
+# The Collection 01 overview stays noindex, follow until approved separately.
+INDEXED = {'jersey-01', 'bib-01'}
 PRODUCTS = [
     {
         'slug': 'jersey-01', 'name': 'Jersey 01', 'category': 'Sykkeltrøye',
@@ -130,7 +133,7 @@ def head(slug, title, description, image, graph):
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{esc(title)} | Atelier du Brostein</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="{'index, follow' if slug in INDEXED else 'noindex, follow'}">
   <meta name="theme-color" content="#101010">
   <link rel="canonical" href="{url}">
   <link rel="alternate" type="text/markdown" href="{url}index.md" title="Siden som Markdown">
@@ -305,3 +308,7 @@ Atelier du Brostein (ADB) er et lite sykkelprosjekt fra Oslo. Vi jobber med pass
 På produktsidene kan du dele din mening uten navn, e-post eller innlogging. Størrelse og flere detaljer er frivillig. Ingen kjøpsplikt.
 ''', encoding='utf-8')
 print('Built /products/, /jersey-01/ and /bib-01/ with matching Markdown and JSON-LD.')
+
+# Keep the full-text LLM file in step with the Markdown counterparts.
+import runpy
+runpy.run_path(str(ROOT / 'scripts/build-llms-full.py'), run_name='__main__')

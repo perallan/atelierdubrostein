@@ -18,7 +18,7 @@ The website contains a Norwegian-language introduction to the apparel project an
 
 ## Collection 01
 
-Collection 01 is currently in development.
+Collection 01 is currently in development. The first samples of Jersey 01 and Bib 01 exist and are being tested.
 
 The initial product direction includes cycling jerseys and bib shorts, with socks and gloves also being considered.
 
@@ -53,6 +53,10 @@ ROADS is editorial content, not a product catalogue.
 - [Homepage — Markdown](https://atelierdubrostein.no/index.md): Text-based counterpart of the homepage.
 - [ROADS / 001 — Four Days on the Stones](https://atelierdubrostein.no/roads/): English-language photographic journal documenting cycling in Belgium and Northern France.
 - [ROADS / 001 — Markdown](https://atelierdubrostein.no/roads/index.md): Text-based counterpart of the photographic journal, including captions and image references.
+- [Jersey 01](https://atelierdubrostein.no/jersey-01/): Norwegian product page for the short-sleeved cycling jersey in Collection 01 — sample photos, per-panel materials, care, test notes and FAQ. Not for sale yet; no price published.
+- [Jersey 01 — Markdown](https://atelierdubrostein.no/jersey-01/index.md): Text-based counterpart of the Jersey 01 page.
+- [Bib 01](https://atelierdubrostein.no/bib-01/): Norwegian product page for the bib shorts in Collection 01 — sample photos, per-panel materials, pad, care, test notes and FAQ. Not for sale yet; no price published.
+- [Bib 01 — Markdown](https://atelierdubrostein.no/bib-01/index.md): Text-based counterpart of the Bib 01 page.
 - [ADB Design](https://atelierdubrostein.no/design/): The Atelier du Brostein design system — colours, typography, components and guidelines.
 
 ## Official Channels
@@ -80,6 +84,8 @@ Markdown counterparts should remain consistent with their corresponding HTML pag
 Do not infer product availability, prices, technical specifications, shipping terms or launch dates unless they are explicitly published by Atelier du Brostein.
 
 ## Optional
+
+- [Full text](https://atelierdubrostein.no/llms-full.txt): The complete text of all indexable pages in one file, with a short brand primer, status table and Norwegian–English glossary.
 
 - [Sitemap](https://atelierdubrostein.no/sitemap.xml): XML sitemap of published pages.
 - [Robots.txt](https://atelierdubrostein.no/robots.txt): Crawling instructions and discovery information.

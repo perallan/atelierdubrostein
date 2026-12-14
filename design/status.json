@@ -2,7 +2,7 @@
   "version": "v1",
   "stage": "Til gjennomgang",
   "reference": "/jersey-01/",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "decisions": [
     {
       "area": "Visuell retning",
@@ -33,9 +33,24 @@
       "area": "Designsystem i produksjon",
       "status": "Publisert",
       "detail": "Per Allan bekreftet FTP-publisering på /design/ 6. desember, korrekt favicon og delebilde samt rettet mobilbredde. Dette er ikke en full tilgjengelighetsrevisjon."
+    },
+    {
+      "area": "Fonter",
+      "status": "Implementert lokalt",
+      "detail": "DM Sans (ordmerket på forsiden) og Instrument Serif (Roads) hostes lokalt fra 14. desember i stedet for Google Fonts. Ingen nye familier; visuelt identisk mot produksjon i lokal sammenligning. Ikke lastet opp ennå."
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-14",
+      "title": "SEO, ADB og lokale fonter",
+      "items": [
+        "Felles JSON-LD for ATELIER DU BROSTEIN med ADB som alternateName på alle sider.",
+        "Jersey 01 og Bib 01 åpnet for indeksering etter Per Allans godkjenning; /products/ beholder noindex.",
+        "Ny llms-full.txt generert fra Markdown-sidene.",
+        "DM Sans og Instrument Serif lastes fra eget domene; ingen Google Fonts-forespørsler ved kjøring."
+      ]
+    },
     {
       "date": "2026-12-07",
       "title": "Bekreftede vaskeråd fra Jab",
