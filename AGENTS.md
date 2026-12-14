@@ -27,6 +27,8 @@ Every website HTML page must load the local font stylesheet, `typography.css`, `
 
 Exception: `design/` is an isolated Storybook workbench; its previews use shared site CSS without production analytics, submission handlers or automatic site navigation/exit scripts. `og/index.html` and `og/templates/` are development artboards, not website pages. They intentionally omit navigation, site effects and analytics and must not be treated as new public routes.
 
+The finished manager page (`/design/`) also carries a short static introduction inside `#root` and the shared ADB JSON-LD, both written by `scripts/finalize-design.mjs`, because crawlers and AI services often do not run the Storybook JavaScript. Storybook replaces the introduction when it renders; keep its text factual and in step with the design system. `npm run design:build` checks both.
+
 The Storybook manager (the outer document) loads the shared `leave.css` and `leave.js`, approved on 7 December 2026. Actual departures from the design system use the same exit effect and `?leave=preview` controls as the website. Never install the navigation/exit handlers in preview iframes; the Bevegelse story stays an isolated demo.
 
 ## Visual identity

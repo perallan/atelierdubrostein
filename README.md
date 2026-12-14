@@ -86,6 +86,8 @@ Open [Start](http://127.0.0.1:6006/?path=/docs/start--docs). The website can run
 npm run design:build
 ```
 
+Storybook renders its pages with JavaScript, so `scripts/finalize-design.mjs` writes a short static introduction (with links to the homepage, Collection 01 and Roads) and the shared ADB JSON-LD into the exported `index.html`. Search engines and AI services that do not run JavaScript see that text; Storybook replaces it as soon as it loads.
+
 The build exports static files and runs `scripts/check-design.mjs`. It checks documentation order, Start-card destinations, Norwegian labels, subpath-safe entry assets, indexing settings, the external SVG symbol sprite and font checksums. `npm run design:check` repeats those artifact checks against an existing build.
 
 **Deployment is deferred.** The selected target is `https://atelierdubrostein.no/design/` on the existing webhotel. When ready, upload only the contents of `design/storybook-static/`, including `.htaccess`, to `/design/`. No separate hosting service or subdomain is needed. The documentation manager permits indexing; raw duplicate iframe canvases retain `noindex, follow`.

@@ -35,6 +35,12 @@ assert(managerSource.includes("import '../../leave.css'"));
 assert(!(await read('design/.storybook/preview.js')).includes("import '../../leave.js'"),'Exit listeners belong in the manager only');
 const managerHTML=await readFile(resolve(output,'index.html'),'utf8');
 assert(managerHTML.includes('<title>Et felles formspråk — ADB Design</title>'));
+// Crawlers without JavaScript must see the introduction and the shared ADB entities.
+assert(managerHTML.includes('class="adb-static-intro"'),'Static introduction missing');
+assert(managerHTML.includes('Atelier du Brostein (ADB)'),'Static introduction must name ADB');
+const designGraph=JSON.parse(managerHTML.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+const sharedEntities=JSON.parse((await import('node:child_process')).execFileSync('python3',['-c','import json; from site_entities import SITE_ENTITIES; print(json.dumps(SITE_ENTITIES, ensure_ascii=False))'],{cwd:resolve(root,'scripts'),encoding:'utf8'}));
+for(const entity of sharedEntities) assert.deepEqual(designGraph.find(node=>node['@id']===entity['@id']),entity,`Shared entity drift on /design/: ${entity['@id']}`);
 const faviconName=managerHTML.match(/href="\.\/(favicon-adb-[a-f0-9]{12}\.svg)"/)?.[1];
 assert(faviconName,'ADB favicon must have a content-hashed URL');
 assert.equal(await readFile(resolve(output,faviconName),'utf8'),await read('icon.svg'));
