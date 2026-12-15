@@ -8,6 +8,8 @@
   --border-subtle:#45453f;
   --border-control:#77786d;
   --focus-ring:var(--text-primary);
+  --selection-bg:var(--text-primary);
+  --selection-text:var(--surface);
   --space-field:20px;
   --space-section:80px;
   --page-inline:5vw;

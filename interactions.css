@@ -28,6 +28,18 @@ body .button.secondary:focus-visible {
   color:var(--surface,#101010);
 }
 body .button:disabled { cursor:default; }
+/* Text selection inverts the surface, like filled buttons: off-white with charcoal
+   text on dark pages and the reverse on paper. No browser blue, no text shadow. */
+::selection {
+  background:var(--selection-bg,#eeede7);
+  color:var(--selection-text,#101010);
+  text-shadow:none;
+}
+:is(.light,.lightbox--paper,.page-products .button:not(.secondary),.skip) ::selection,
+:is(.light,.lightbox--paper,.page-products .button:not(.secondary),.skip)::selection {
+  background:var(--surface,#101010);
+  color:var(--text-primary,#eeede7);
+}
 body form[aria-busy="true"] .button:disabled { cursor:wait; }
 body :is(.section-nav,.masthead nav,.site-nav) a {
   position:relative;

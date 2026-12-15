@@ -182,7 +182,8 @@ GitHub stores the source and generated outputs. The current publishing workflow 
    ```
 
    Only URLs in `sitemap.xml` are sent; the script refuses to send unless the live key file `/<key>.txt` matches the repository. `--all` submits every sitemap URL. Google does not use IndexNow; use URL Inspection in Search Console for Google.
-6. Check production pages, asset loading, redirects and form behavior. Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to refresh and inspect a changed share preview. Purge relevant Cloudflare cache entries if stale files persist; incognito does not bypass CDN caching.
+6. Run `npm run check:live`. It starts from every sitemap page plus `llms.txt`, `llms-full.txt`, `robots.txt` and `sitemap.xml`, follows the same-site files they load (HTML, CSS `url()`/`@import`, srcset, OG images, manifest icons) and fails on anything that does not answer 200 or differs from the repository. A failing file is fetched again with a cache-buster to tell a missing or outdated upload apart from a stale Cloudflare/Varnish copy that only needs purging. Cloudflare's email obfuscation is decoded before HTML is compared. It does not parse JavaScript, so lazily loaded Storybook chunks are only covered when linked.
+7. Check production pages, redirects and form behavior in a browser. Use [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) to refresh and inspect a changed share preview. Purge relevant Cloudflare cache entries if stale files persist; incognito does not bypass CDN caching.
 
 Do not upload `node_modules/`, build scripts, `feedback/`, local databases, Storybook source files or development OG templates/gallery. The design-system export is a separate upload when it is ready. The feedback Worker is deployed separately through Cloudflare; FTP does not update it. See the component documentation before changing its deployed code or schema.
 

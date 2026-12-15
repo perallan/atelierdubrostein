@@ -2,7 +2,7 @@
   "version": "v1",
   "stage": "Til gjennomgang",
   "reference": "/jersey-01/",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "decisions": [
     {
       "area": "Visuell retning",
@@ -36,17 +36,31 @@
     },
     {
       "area": "Fonter",
+      "status": "Implementert og publisert",
+      "detail": "DM Sans (ordmerket på forsiden) og Instrument Serif (Roads) hostes lokalt fra 14. desember i stedet for Google Fonts. Ingen nye familier; visuelt identisk mot produksjon i lokal sammenligning. Lastet opp og kontrollert i produksjon 14. desember."
+    },
+    {
+      "area": "Tekstmarkering",
       "status": "Implementert lokalt",
-      "detail": "DM Sans (ordmerket på forsiden) og Instrument Serif (Roads) hostes lokalt fra 14. desember i stedet for Google Fonts. Ingen nye familier; visuelt identisk mot produksjon i lokal sammenligning. Ikke lastet opp ennå."
+      "detail": "::selection inverterer flaten som fylte knapper: off-white med koksgrå tekst på mørke flater, koksgrå med off-white på papirflater (.light, papir-lightbox, fylte produktknapper, skip-lenke). Felles regel i interactions.css med --selection-bg/--selection-text i tokens.css. Kontrollert i Chromium på forsiden, Roads og Jersey 01; Safari og Firefox ikke sett. Ikke lastet opp ennå."
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-15",
+      "title": "Tekstmarkering og produksjonskontroll",
+      "items": [
+        "Egen ::selection i ADB-farger i stedet for nettleserens blå markering.",
+        "Ny npm run check:live sjekker at alt sidene i produksjon laster svarer 200 og er samme versjon som i repoet.",
+        "Funnet via Bing Nettstedsskanning: tokens.css hadde aldri blitt lastet opp; rettet 15. desember."
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "SEO, ADB og lokale fonter",
       "items": [
         "Felles JSON-LD for ATELIER DU BROSTEIN med ADB som alternateName på alle sider.",
-        "Jersey 01 og Bib 01 åpnet for indeksering etter Per Allans godkjenning; /products/ beholder noindex.",
+        "/products/, Jersey 01 og Bib 01 åpnet for indeksering etter Per Allans godkjenning.",
         "Ny llms-full.txt generert fra Markdown-sidene.",
         "DM Sans og Instrument Serif lastes fra eget domene; ingen Google Fonts-forespørsler ved kjøring."
       ]
