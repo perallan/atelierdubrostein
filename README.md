@@ -187,6 +187,14 @@ GitHub stores the source and generated outputs. The current publishing workflow 
 
 Do not upload `node_modules/`, build scripts, `feedback/`, local databases, Storybook source files or development OG templates/gallery. The design-system export is a separate upload when it is ready. The feedback Worker is deployed separately through Cloudflare; FTP does not update it. See the component documentation before changing its deployed code or schema.
 
+## Security
+
+The website is static, but it is not without an attack surface. The biggest risk is access: anyone with the FTP, webhotel, Cloudflare (including DNS), GitHub or domain-registrar account can put script on every page. Use SFTP/FTPS, unique passwords and two-factor authentication on all of them. The GitHub repository is public, so never commit keys, database IDs or `wrangler` configuration with real values.
+
+The root `.htaccess` sets HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, a narrow `Content-Security-Policy` (`frame-ancestors`, `base-uri`, `object-src`, `form-action` only) and `Permissions-Policy` on every response, and answers 404 for source folders and files (`feedback/`, `scripts/`, `docs/`, `node_modules/`, `.py`, `.mjs`, `.sql`, `package.json`, dotfiles) even when uploaded by mistake. A full script/style CSP is deliberately not set yet: gtag, inline JSON-LD, the inline GA bootstrap and Cloudflare's email obfuscation script would need hashes or nonces and a separate browser review. `nosniff` requires correct MIME types; add an `AddType` when introducing a new file type. `npm run check:live` verifies the headers and that source files are not served.
+
+The anonymous feedback endpoint (`/api/feedback`) is a Cloudflare Worker, not static. It checks `Origin` and limits body size, but `Origin` can be forged outside a browser. Protect it with a Cloudflare rate-limiting rule (for example 5 requests per minute per IP on that path) rather than trusting the check alone.
+
 ## Discoverability
 
 The site uses page-specific metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD, Google Search Console verification, Markdown counterparts, `llms.txt` and `llms-full.txt` for the indexed site content.

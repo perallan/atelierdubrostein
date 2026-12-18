@@ -12,6 +12,9 @@
 // When a file fails, it is fetched once more with a cache-buster: if that copy is correct, the
 // origin is fine and the CDN cache (Cloudflare or the webhotel's Varnish) needs purging.
 //
+// It also checks the security headers on the homepage and that source files such as the
+// feedback Worker are not served.
+//
 // HTML is compared after decoding Cloudflare's email obfuscation, so a plain mailto: in the
 // repository equals its obfuscated live form; the obfuscated form committed in index.html too. JavaScript inside
 // the Storybook build is not parsed, so lazily imported chunks are only checked when linked.
@@ -22,6 +25,10 @@ export const ORIGIN = 'https://atelierdubrostein.no';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const EXTRA_START = ['/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml'];
 const DELAY_MS = 250;
+/** Headers the root .htaccess sets on every response. */
+export const SECURITY_HEADERS = ['strict-transport-security', 'x-content-type-options', 'referrer-policy', 'x-frame-options', 'content-security-policy', 'permissions-policy'];
+/** Source files that must never be served, even when uploaded by mistake. */
+const BLOCKED = ['/feedback/worker.mjs', '/scripts/build-products.py', '/package.json', '/.env'];
 
 /** Same-site URLs (without fragments) referred to by a file of the given content type. */
 export function extractLinks(type, body, base) {
@@ -147,6 +154,14 @@ async function main(args) {
       }
     }
     await sleep(DELAY_MS);
+  }
+  const home = await request(ORIGIN + '/');
+  const absent = SECURITY_HEADERS.filter(name => !home.headers.has(name));
+  if (absent.length) problems.push({ href: ORIGIN + '/', status: home.status, problem: 'headers', detail: `missing ${absent.join(', ')}: upload the root .htaccess` });
+  for (const path of BLOCKED) {
+    await sleep(DELAY_MS);
+    const response = await request(ORIGIN + path);
+    if (response.status === 200) problems.push({ href: ORIGIN + path, status: 200, problem: 'exposed', detail: 'source file is served: upload the root .htaccess and delete it from the server' });
   }
   for (const { href, status, problem, detail, cache } of problems) {
     console.log(`${problem.padEnd(8)} ${status ?? ''} ${href}${cache ? ` (cf-cache-status ${cache})` : ''}${detail ? `\n         ${detail}` : ''}`);
