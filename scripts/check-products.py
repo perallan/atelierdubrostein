@@ -127,6 +127,10 @@ js = (ROOT / 'products/products.js').read_text()
 tracking = js[js.index("track('product_feedback_submit'"):js.index('} catch {', js.index("track('product_feedback_submit'"))]
 assert 'comment' not in tracking and 'request_id' not in tracking
 print('OK feedback: free text and request ID excluded from GA payload')
+manifest = json.loads((ROOT / 'manifest.webmanifest').read_text())
+for icon in manifest['icons']:
+    assert (ROOT / icon['src'].lstrip('/')).exists(), ('Manifest icon missing', icon['src'])
+print('OK manifest: all ' + str(len(manifest['icons'])) + ' icons exist')
 css = (ROOT / 'products/products.css').read_text()
 assert '@import' not in css and '@font-face' not in css and 'fonts.googleapis.com' not in css
 assert 'var(--font-body)' in css
